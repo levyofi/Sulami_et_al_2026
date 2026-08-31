@@ -1,0 +1,564 @@
+/home/ofir/Dropbox/Antigravity/Sulami_et_al_ISPRS/Sulami_et_al_Ecology/code/MicroclimateModelAnalysis.py:347: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  shade_tensor = torch.tensor(shade_tensor, dtype=torch.bool)
+/home/ofir/Dropbox/Antigravity/Sulami_et_al_ISPRS/Sulami_et_al_Ecology/code/MicroclimateModelAnalysis.py:347: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  shade_tensor = torch.tensor(shade_tensor, dtype=torch.bool)
+/home/ofir/Dropbox/Antigravity/Sulami_et_al_ISPRS/Sulami_et_al_Ecology/code/MicroclimateModelAnalysis.py:347: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  shade_tensor = torch.tensor(shade_tensor, dtype=torch.bool)
+/home/ofir/Dropbox/Antigravity/Sulami_et_al_ISPRS/Sulami_et_al_Ecology/code/MicroclimateModelAnalysis.py:347: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  shade_tensor = torch.tensor(shade_tensor, dtype=torch.bool)
+/home/ofir/Dropbox/Antigravity/Sulami_et_al_ISPRS/Sulami_et_al_Ecology/code/MicroclimateModelAnalysis.py:347: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  shade_tensor = torch.tensor(shade_tensor, dtype=torch.bool)
+/home/ofir/Dropbox/Antigravity/Sulami_et_al_ISPRS/Sulami_et_al_Ecology/code/MicroclimateModelAnalysis.py:347: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  shade_tensor = torch.tensor(shade_tensor, dtype=torch.bool)
+/home/ofir/Dropbox/Antigravity/Sulami_et_al_ISPRS/Sulami_et_al_Ecology/code/MicroclimateModelAnalysis.py:347: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  shade_tensor = torch.tensor(shade_tensor, dtype=torch.bool)
+/home/ofir/Dropbox/Antigravity/Sulami_et_al_ISPRS/Sulami_et_al_Ecology/code/MicroclimateModelAnalysis.py:347: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  shade_tensor = torch.tensor(shade_tensor, dtype=torch.bool)
+Dataset Loaded
+Using device: cuda
+Loading best model weights from: data/models/best_pixel_resnet18_modified_conv1_unfrozen_grads_size_81_batches_1024_100_epochs.pth
+Getting errors for Zeelim_23.9.19_0610_1
+Getting errors for Zeelim_23.9.19_0610_2
+Getting errors for Zeelim_23.9.19_0610_3
+Getting errors for Zeelim_23.9.19_0610_4
+Warning: No valid test blocks found for Zeelim_23.9.19_0610_4. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0610_5
+Warning: No valid test blocks found for Zeelim_23.9.19_0610_5. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0700_1
+Warning: No valid test blocks found for Zeelim_23.9.19_0700_1. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0700_2
+Getting errors for Zeelim_23.9.19_0700_3
+Getting errors for Zeelim_23.9.19_0700_4
+Getting errors for Zeelim_23.9.19_0700_5
+Getting errors for Zeelim_23.9.19_0800_1
+Getting errors for Zeelim_23.9.19_0800_2
+Warning: No valid test blocks found for Zeelim_23.9.19_0800_2. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0800_3
+Getting errors for Zeelim_23.9.19_0800_4
+Warning: No valid test blocks found for Zeelim_23.9.19_0800_4. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0800_5
+Getting errors for Zeelim_23.9.19_1410_1
+Getting errors for Zeelim_23.9.19_1410_2
+Getting errors for Zeelim_23.9.19_1410_3
+Warning: No valid test blocks found for Zeelim_23.9.19_1410_3. Skipping metrics.
+Getting errors for Zeelim_23.9.19_1410_4
+Getting errors for Zeelim_23.9.19_1410_5
+Warning: No valid test blocks found for Zeelim_23.9.19_1410_5. Skipping metrics.
+Getting errors for Zeelim_23.9.19_1510_1
+Getting errors for Zeelim_23.9.19_1510_2
+Getting errors for Zeelim_23.9.19_1510_3
+Warning: No valid test blocks found for Zeelim_23.9.19_1510_3. Skipping metrics.
+Getting errors for Zeelim_23.9.19_1510_4
+Warning: No valid test blocks found for Zeelim_23.9.19_1510_4. Skipping metrics.
+Getting errors for Zeelim_23.9.19_1510_5
+Getting errors for Zeelim_23.9.19_1610_1
+Getting errors for Zeelim_23.9.19_1610_2
+Warning: No valid test blocks found for Zeelim_23.9.19_1610_2. Skipping metrics.
+Getting errors for Zeelim_23.9.19_1610_3
+Getting errors for Zeelim_23.9.19_1610_4
+Getting errors for Zeelim_23.9.19_1610_5
+Getting errors for Zeelim_12.04.21_1118_1
+Getting errors for Zeelim_12.04.21_1118_2
+Warning: No valid test blocks found for Zeelim_12.04.21_1118_2. Skipping metrics.
+Getting errors for Zeelim_12.04.21_1118_3
+Getting errors for Zeelim_12.04.21_1118_4
+Getting errors for Zeelim_12.04.21_1118_5
+Warning: No valid test blocks found for Zeelim_12.04.21_1118_5. Skipping metrics.
+Getting errors for Zeelim_31.05.21_1516_1
+Getting errors for Zeelim_31.05.21_1516_2
+Getting errors for Zeelim_31.05.21_1516_3
+Warning: No valid test blocks found for Zeelim_31.05.21_1516_3. Skipping metrics.
+Getting errors for Zeelim_31.05.21_1516_4
+Getting errors for Zeelim_31.05.21_1516_5
+Getting errors for Zeelim_31.05.21_1712_1
+Getting errors for Zeelim_31.05.21_1712_2
+Warning: No valid test blocks found for Zeelim_31.05.21_1712_2. Skipping metrics.
+Getting errors for Zeelim_31.05.21_1712_3
+Getting errors for Zeelim_31.05.21_1712_4
+Getting errors for Zeelim_31.05.21_1712_5
+Getting errors for Zeelim_31.05.21_1805_1
+Getting errors for Zeelim_31.05.21_1805_2
+Warning: No valid test blocks found for Zeelim_31.05.21_1805_2. Skipping metrics.
+Getting errors for Zeelim_31.05.21_1805_3
+Getting errors for Zeelim_31.05.21_1805_4
+Getting errors for Zeelim_31.05.21_1805_5
+Saved error maps of model size 81 for 50 flights to 'error_maps_model_size_81.pkl' and 'error_maps_model_size_81.csv'.
+Dataset Loaded
+Using device: cuda
+Loading best model weights from: data/models/best_pixel_resnet18_modified_conv1_unfrozen_grads_size_63_batches_1024_100_epochs.pth
+Getting errors for Zeelim_23.9.19_0610_1
+Getting errors for Zeelim_23.9.19_0610_2
+Getting errors for Zeelim_23.9.19_0610_3
+Getting errors for Zeelim_23.9.19_0610_4
+Warning: No valid test blocks found for Zeelim_23.9.19_0610_4. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0610_5
+Warning: No valid test blocks found for Zeelim_23.9.19_0610_5. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0700_1
+Warning: No valid test blocks found for Zeelim_23.9.19_0700_1. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0700_2
+Getting errors for Zeelim_23.9.19_0700_3
+Getting errors for Zeelim_23.9.19_0700_4
+Getting errors for Zeelim_23.9.19_0700_5
+Getting errors for Zeelim_23.9.19_0800_1
+Getting errors for Zeelim_23.9.19_0800_2
+Warning: No valid test blocks found for Zeelim_23.9.19_0800_2. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0800_3
+Getting errors for Zeelim_23.9.19_0800_4
+Warning: No valid test blocks found for Zeelim_23.9.19_0800_4. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0800_5
+Getting errors for Zeelim_23.9.19_1410_1
+Getting errors for Zeelim_23.9.19_1410_2
+Getting errors for Zeelim_23.9.19_1410_3
+Warning: No valid test blocks found for Zeelim_23.9.19_1410_3. Skipping metrics.
+Getting errors for Zeelim_23.9.19_1410_4
+Getting errors for Zeelim_23.9.19_1410_5
+Warning: No valid test blocks found for Zeelim_23.9.19_1410_5. Skipping metrics.
+Getting errors for Zeelim_23.9.19_1510_1
+Getting errors for Zeelim_23.9.19_1510_2
+Getting errors for Zeelim_23.9.19_1510_3
+Warning: No valid test blocks found for Zeelim_23.9.19_1510_3. Skipping metrics.
+Getting errors for Zeelim_23.9.19_1510_4
+Warning: No valid test blocks found for Zeelim_23.9.19_1510_4. Skipping metrics.
+Getting errors for Zeelim_23.9.19_1510_5
+Getting errors for Zeelim_23.9.19_1610_1
+Getting errors for Zeelim_23.9.19_1610_2
+Warning: No valid test blocks found for Zeelim_23.9.19_1610_2. Skipping metrics.
+Getting errors for Zeelim_23.9.19_1610_3
+Getting errors for Zeelim_23.9.19_1610_4
+Getting errors for Zeelim_23.9.19_1610_5
+Getting errors for Zeelim_12.04.21_1118_1
+Getting errors for Zeelim_12.04.21_1118_2
+Warning: No valid test blocks found for Zeelim_12.04.21_1118_2. Skipping metrics.
+Getting errors for Zeelim_12.04.21_1118_3
+Getting errors for Zeelim_12.04.21_1118_4
+Getting errors for Zeelim_12.04.21_1118_5
+Warning: No valid test blocks found for Zeelim_12.04.21_1118_5. Skipping metrics.
+Getting errors for Zeelim_31.05.21_1516_1
+Getting errors for Zeelim_31.05.21_1516_2
+Getting errors for Zeelim_31.05.21_1516_3
+Warning: No valid test blocks found for Zeelim_31.05.21_1516_3. Skipping metrics.
+Getting errors for Zeelim_31.05.21_1516_4
+Getting errors for Zeelim_31.05.21_1516_5
+Getting errors for Zeelim_31.05.21_1712_1
+Getting errors for Zeelim_31.05.21_1712_2
+Warning: No valid test blocks found for Zeelim_31.05.21_1712_2. Skipping metrics.
+Getting errors for Zeelim_31.05.21_1712_3
+Getting errors for Zeelim_31.05.21_1712_4
+Getting errors for Zeelim_31.05.21_1712_5
+Getting errors for Zeelim_31.05.21_1805_1
+Getting errors for Zeelim_31.05.21_1805_2
+Warning: No valid test blocks found for Zeelim_31.05.21_1805_2. Skipping metrics.
+Getting errors for Zeelim_31.05.21_1805_3
+Getting errors for Zeelim_31.05.21_1805_4
+Getting errors for Zeelim_31.05.21_1805_5
+Saved error maps of model size 63 for 50 flights to 'error_maps_model_size_63.pkl' and 'error_maps_model_size_63.csv'.
+Dataset Loaded
+Using device: cuda
+Loading best model weights from: data/models/best_pixel_resnet18_modified_conv1_unfrozen_grads_size_47_batches_1024_100_epochs.pth
+Getting errors for Zeelim_23.9.19_0610_1
+Getting errors for Zeelim_23.9.19_0610_2
+Getting errors for Zeelim_23.9.19_0610_3
+Getting errors for Zeelim_23.9.19_0610_4
+Warning: No valid test blocks found for Zeelim_23.9.19_0610_4. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0610_5
+Warning: No valid test blocks found for Zeelim_23.9.19_0610_5. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0700_1
+Warning: No valid test blocks found for Zeelim_23.9.19_0700_1. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0700_2
+Getting errors for Zeelim_23.9.19_0700_3
+Getting errors for Zeelim_23.9.19_0700_4
+Getting errors for Zeelim_23.9.19_0700_5
+Getting errors for Zeelim_23.9.19_0800_1
+Getting errors for Zeelim_23.9.19_0800_2
+Warning: No valid test blocks found for Zeelim_23.9.19_0800_2. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0800_3
+Getting errors for Zeelim_23.9.19_0800_4
+Warning: No valid test blocks found for Zeelim_23.9.19_0800_4. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0800_5
+Getting errors for Zeelim_23.9.19_1410_1
+Getting errors for Zeelim_23.9.19_1410_2
+Getting errors for Zeelim_23.9.19_1410_3
+Warning: No valid test blocks found for Zeelim_23.9.19_1410_3. Skipping metrics.
+Getting errors for Zeelim_23.9.19_1410_4
+Getting errors for Zeelim_23.9.19_1410_5
+Warning: No valid test blocks found for Zeelim_23.9.19_1410_5. Skipping metrics.
+Getting errors for Zeelim_23.9.19_1510_1
+Getting errors for Zeelim_23.9.19_1510_2
+Getting errors for Zeelim_23.9.19_1510_3
+Warning: No valid test blocks found for Zeelim_23.9.19_1510_3. Skipping metrics.
+Getting errors for Zeelim_23.9.19_1510_4
+Warning: No valid test blocks found for Zeelim_23.9.19_1510_4. Skipping metrics.
+Getting errors for Zeelim_23.9.19_1510_5
+Getting errors for Zeelim_23.9.19_1610_1
+Getting errors for Zeelim_23.9.19_1610_2
+Warning: No valid test blocks found for Zeelim_23.9.19_1610_2. Skipping metrics.
+Getting errors for Zeelim_23.9.19_1610_3
+Getting errors for Zeelim_23.9.19_1610_4
+Getting errors for Zeelim_23.9.19_1610_5
+Getting errors for Zeelim_12.04.21_1118_1
+Getting errors for Zeelim_12.04.21_1118_2
+Warning: No valid test blocks found for Zeelim_12.04.21_1118_2. Skipping metrics.
+Getting errors for Zeelim_12.04.21_1118_3
+Getting errors for Zeelim_12.04.21_1118_4
+Getting errors for Zeelim_12.04.21_1118_5
+Warning: No valid test blocks found for Zeelim_12.04.21_1118_5. Skipping metrics.
+Getting errors for Zeelim_31.05.21_1516_1
+Getting errors for Zeelim_31.05.21_1516_2
+Getting errors for Zeelim_31.05.21_1516_3
+Warning: No valid test blocks found for Zeelim_31.05.21_1516_3. Skipping metrics.
+Getting errors for Zeelim_31.05.21_1516_4
+Getting errors for Zeelim_31.05.21_1516_5
+Getting errors for Zeelim_31.05.21_1712_1
+Getting errors for Zeelim_31.05.21_1712_2
+Warning: No valid test blocks found for Zeelim_31.05.21_1712_2. Skipping metrics.
+Getting errors for Zeelim_31.05.21_1712_3
+Getting errors for Zeelim_31.05.21_1712_4
+Getting errors for Zeelim_31.05.21_1712_5
+Getting errors for Zeelim_31.05.21_1805_1
+Getting errors for Zeelim_31.05.21_1805_2
+Warning: No valid test blocks found for Zeelim_31.05.21_1805_2. Skipping metrics.
+Getting errors for Zeelim_31.05.21_1805_3
+Getting errors for Zeelim_31.05.21_1805_4
+Getting errors for Zeelim_31.05.21_1805_5
+Saved error maps of model size 47 for 50 flights to 'error_maps_model_size_47.pkl' and 'error_maps_model_size_47.csv'.
+Dataset Loaded
+Using device: cuda
+Loading best model weights from: data/models/best_pixel_resnet18_modified_conv1_unfrozen_grads_size_31_batches_1024_100_epochs.pth
+Getting errors for Zeelim_23.9.19_0610_1
+Getting errors for Zeelim_23.9.19_0610_2
+Getting errors for Zeelim_23.9.19_0610_3
+Getting errors for Zeelim_23.9.19_0610_4
+Warning: No valid test blocks found for Zeelim_23.9.19_0610_4. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0610_5
+Warning: No valid test blocks found for Zeelim_23.9.19_0610_5. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0700_1
+Warning: No valid test blocks found for Zeelim_23.9.19_0700_1. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0700_2
+Getting errors for Zeelim_23.9.19_0700_3
+Getting errors for Zeelim_23.9.19_0700_4
+Getting errors for Zeelim_23.9.19_0700_5
+Getting errors for Zeelim_23.9.19_0800_1
+Getting errors for Zeelim_23.9.19_0800_2
+Warning: No valid test blocks found for Zeelim_23.9.19_0800_2. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0800_3
+Getting errors for Zeelim_23.9.19_0800_4
+Warning: No valid test blocks found for Zeelim_23.9.19_0800_4. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0800_5
+Getting errors for Zeelim_23.9.19_1410_1
+Getting errors for Zeelim_23.9.19_1410_2
+Getting errors for Zeelim_23.9.19_1410_3
+Warning: No valid test blocks found for Zeelim_23.9.19_1410_3. Skipping metrics.
+Getting errors for Zeelim_23.9.19_1410_4
+Getting errors for Zeelim_23.9.19_1410_5
+Warning: No valid test blocks found for Zeelim_23.9.19_1410_5. Skipping metrics.
+Getting errors for Zeelim_23.9.19_1510_1
+Getting errors for Zeelim_23.9.19_1510_2
+Getting errors for Zeelim_23.9.19_1510_3
+Warning: No valid test blocks found for Zeelim_23.9.19_1510_3. Skipping metrics.
+Getting errors for Zeelim_23.9.19_1510_4
+Getting errors for Zeelim_23.9.19_1510_5
+Getting errors for Zeelim_23.9.19_1610_1
+Getting errors for Zeelim_23.9.19_1610_2
+Warning: No valid test blocks found for Zeelim_23.9.19_1610_2. Skipping metrics.
+Getting errors for Zeelim_23.9.19_1610_3
+Getting errors for Zeelim_23.9.19_1610_4
+Getting errors for Zeelim_23.9.19_1610_5
+Getting errors for Zeelim_12.04.21_1118_1
+Getting errors for Zeelim_12.04.21_1118_2
+Warning: No valid test blocks found for Zeelim_12.04.21_1118_2. Skipping metrics.
+Getting errors for Zeelim_12.04.21_1118_3
+Getting errors for Zeelim_12.04.21_1118_4
+Getting errors for Zeelim_12.04.21_1118_5
+Warning: No valid test blocks found for Zeelim_12.04.21_1118_5. Skipping metrics.
+Getting errors for Zeelim_31.05.21_1516_1
+Getting errors for Zeelim_31.05.21_1516_2
+Getting errors for Zeelim_31.05.21_1516_3
+Warning: No valid test blocks found for Zeelim_31.05.21_1516_3. Skipping metrics.
+Getting errors for Zeelim_31.05.21_1516_4
+Getting errors for Zeelim_31.05.21_1516_5
+Getting errors for Zeelim_31.05.21_1712_1
+Getting errors for Zeelim_31.05.21_1712_2
+Warning: No valid test blocks found for Zeelim_31.05.21_1712_2. Skipping metrics.
+Getting errors for Zeelim_31.05.21_1712_3
+Getting errors for Zeelim_31.05.21_1712_4
+Getting errors for Zeelim_31.05.21_1712_5
+Getting errors for Zeelim_31.05.21_1805_1
+Getting errors for Zeelim_31.05.21_1805_2
+Warning: No valid test blocks found for Zeelim_31.05.21_1805_2. Skipping metrics.
+Getting errors for Zeelim_31.05.21_1805_3
+Getting errors for Zeelim_31.05.21_1805_4
+Getting errors for Zeelim_31.05.21_1805_5
+Saved error maps of model size 31 for 50 flights to 'error_maps_model_size_31.pkl' and 'error_maps_model_size_31.csv'.
+Dataset Loaded
+Using device: cuda
+Loading best model weights from: data/models/best_pixel_resnet18_modified_conv1_unfrozen_grads_size_21_batches_2048_100_epochs.pth
+Getting errors for Zeelim_23.9.19_0610_1
+Getting errors for Zeelim_23.9.19_0610_2
+Getting errors for Zeelim_23.9.19_0610_3
+Getting errors for Zeelim_23.9.19_0610_4
+Warning: No valid test blocks found for Zeelim_23.9.19_0610_4. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0610_5
+Warning: No valid test blocks found for Zeelim_23.9.19_0610_5. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0700_1
+Warning: No valid test blocks found for Zeelim_23.9.19_0700_1. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0700_2
+Getting errors for Zeelim_23.9.19_0700_3
+Getting errors for Zeelim_23.9.19_0700_4
+Getting errors for Zeelim_23.9.19_0700_5
+Getting errors for Zeelim_23.9.19_0800_1
+Getting errors for Zeelim_23.9.19_0800_2
+Warning: No valid test blocks found for Zeelim_23.9.19_0800_2. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0800_3
+Getting errors for Zeelim_23.9.19_0800_4
+Warning: No valid test blocks found for Zeelim_23.9.19_0800_4. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0800_5
+Getting errors for Zeelim_23.9.19_1410_1
+Getting errors for Zeelim_23.9.19_1410_2
+Getting errors for Zeelim_23.9.19_1410_3
+Warning: No valid test blocks found for Zeelim_23.9.19_1410_3. Skipping metrics.
+Getting errors for Zeelim_23.9.19_1410_4
+Getting errors for Zeelim_23.9.19_1410_5
+Warning: No valid test blocks found for Zeelim_23.9.19_1410_5. Skipping metrics.
+Getting errors for Zeelim_23.9.19_1510_1
+Getting errors for Zeelim_23.9.19_1510_2
+Getting errors for Zeelim_23.9.19_1510_3
+Warning: No valid test blocks found for Zeelim_23.9.19_1510_3. Skipping metrics.
+Getting errors for Zeelim_23.9.19_1510_4
+Getting errors for Zeelim_23.9.19_1510_5
+Getting errors for Zeelim_23.9.19_1610_1
+Getting errors for Zeelim_23.9.19_1610_2
+Warning: No valid test blocks found for Zeelim_23.9.19_1610_2. Skipping metrics.
+Getting errors for Zeelim_23.9.19_1610_3
+Getting errors for Zeelim_23.9.19_1610_4
+Getting errors for Zeelim_23.9.19_1610_5
+Getting errors for Zeelim_12.04.21_1118_1
+Getting errors for Zeelim_12.04.21_1118_2
+Warning: No valid test blocks found for Zeelim_12.04.21_1118_2. Skipping metrics.
+Getting errors for Zeelim_12.04.21_1118_3
+Getting errors for Zeelim_12.04.21_1118_4
+Getting errors for Zeelim_12.04.21_1118_5
+Warning: No valid test blocks found for Zeelim_12.04.21_1118_5. Skipping metrics.
+Getting errors for Zeelim_31.05.21_1516_1
+Getting errors for Zeelim_31.05.21_1516_2
+Getting errors for Zeelim_31.05.21_1516_3
+Warning: No valid test blocks found for Zeelim_31.05.21_1516_3. Skipping metrics.
+Getting errors for Zeelim_31.05.21_1516_4
+Getting errors for Zeelim_31.05.21_1516_5
+Getting errors for Zeelim_31.05.21_1712_1
+Getting errors for Zeelim_31.05.21_1712_2
+Warning: No valid test blocks found for Zeelim_31.05.21_1712_2. Skipping metrics.
+Getting errors for Zeelim_31.05.21_1712_3
+Getting errors for Zeelim_31.05.21_1712_4
+Getting errors for Zeelim_31.05.21_1712_5
+Getting errors for Zeelim_31.05.21_1805_1
+Getting errors for Zeelim_31.05.21_1805_2
+Warning: No valid test blocks found for Zeelim_31.05.21_1805_2. Skipping metrics.
+Getting errors for Zeelim_31.05.21_1805_3
+Getting errors for Zeelim_31.05.21_1805_4
+Getting errors for Zeelim_31.05.21_1805_5
+Saved error maps of model size 21 for 50 flights to 'error_maps_model_size_21.pkl' and 'error_maps_model_size_21.csv'.
+Dataset Loaded
+Using device: cuda
+Loading best model weights from: data/models/best_pixel_resnet18_modified_conv1_unfrozen_grads_size_15_batches_4096_100_epochs.pth
+Getting errors for Zeelim_23.9.19_0610_1
+Getting errors for Zeelim_23.9.19_0610_2
+Getting errors for Zeelim_23.9.19_0610_3
+Getting errors for Zeelim_23.9.19_0610_4
+Warning: No valid test blocks found for Zeelim_23.9.19_0610_4. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0610_5
+Warning: No valid test blocks found for Zeelim_23.9.19_0610_5. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0700_1
+Warning: No valid test blocks found for Zeelim_23.9.19_0700_1. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0700_2
+Getting errors for Zeelim_23.9.19_0700_3
+Getting errors for Zeelim_23.9.19_0700_4
+Getting errors for Zeelim_23.9.19_0700_5
+Getting errors for Zeelim_23.9.19_0800_1
+Getting errors for Zeelim_23.9.19_0800_2
+Warning: No valid test blocks found for Zeelim_23.9.19_0800_2. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0800_3
+Getting errors for Zeelim_23.9.19_0800_4
+Warning: No valid test blocks found for Zeelim_23.9.19_0800_4. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0800_5
+Getting errors for Zeelim_23.9.19_1410_1
+Getting errors for Zeelim_23.9.19_1410_2
+Getting errors for Zeelim_23.9.19_1410_3
+Warning: No valid test blocks found for Zeelim_23.9.19_1410_3. Skipping metrics.
+Getting errors for Zeelim_23.9.19_1410_4
+Getting errors for Zeelim_23.9.19_1410_5
+Warning: No valid test blocks found for Zeelim_23.9.19_1410_5. Skipping metrics.
+Getting errors for Zeelim_23.9.19_1510_1
+Getting errors for Zeelim_23.9.19_1510_2
+Getting errors for Zeelim_23.9.19_1510_3
+Warning: No valid test blocks found for Zeelim_23.9.19_1510_3. Skipping metrics.
+Getting errors for Zeelim_23.9.19_1510_4
+Getting errors for Zeelim_23.9.19_1510_5
+Getting errors for Zeelim_23.9.19_1610_1
+Getting errors for Zeelim_23.9.19_1610_2
+Warning: No valid test blocks found for Zeelim_23.9.19_1610_2. Skipping metrics.
+Getting errors for Zeelim_23.9.19_1610_3
+Getting errors for Zeelim_23.9.19_1610_4
+Getting errors for Zeelim_23.9.19_1610_5
+Getting errors for Zeelim_12.04.21_1118_1
+Getting errors for Zeelim_12.04.21_1118_2
+Warning: No valid test blocks found for Zeelim_12.04.21_1118_2. Skipping metrics.
+Getting errors for Zeelim_12.04.21_1118_3
+Getting errors for Zeelim_12.04.21_1118_4
+Getting errors for Zeelim_12.04.21_1118_5
+Warning: No valid test blocks found for Zeelim_12.04.21_1118_5. Skipping metrics.
+Getting errors for Zeelim_31.05.21_1516_1
+Getting errors for Zeelim_31.05.21_1516_2
+Getting errors for Zeelim_31.05.21_1516_3
+Warning: No valid test blocks found for Zeelim_31.05.21_1516_3. Skipping metrics.
+Getting errors for Zeelim_31.05.21_1516_4
+Getting errors for Zeelim_31.05.21_1516_5
+Getting errors for Zeelim_31.05.21_1712_1
+Getting errors for Zeelim_31.05.21_1712_2
+Warning: No valid test blocks found for Zeelim_31.05.21_1712_2. Skipping metrics.
+Getting errors for Zeelim_31.05.21_1712_3
+Getting errors for Zeelim_31.05.21_1712_4
+Getting errors for Zeelim_31.05.21_1712_5
+Getting errors for Zeelim_31.05.21_1805_1
+Getting errors for Zeelim_31.05.21_1805_2
+Warning: No valid test blocks found for Zeelim_31.05.21_1805_2. Skipping metrics.
+Getting errors for Zeelim_31.05.21_1805_3
+Getting errors for Zeelim_31.05.21_1805_4
+Getting errors for Zeelim_31.05.21_1805_5
+Saved error maps of model size 15 for 50 flights to 'error_maps_model_size_15.pkl' and 'error_maps_model_size_15.csv'.
+Dataset Loaded
+Using device: cuda
+Loading best model weights from: data/models/best_pixel_resnet18_modified_conv1_unfrozen_grads_size_9_batches_81920_100_epochs.pth
+Getting errors for Zeelim_23.9.19_0610_1
+Getting errors for Zeelim_23.9.19_0610_2
+Getting errors for Zeelim_23.9.19_0610_3
+Getting errors for Zeelim_23.9.19_0610_4
+Warning: No valid test blocks found for Zeelim_23.9.19_0610_4. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0610_5
+Warning: No valid test blocks found for Zeelim_23.9.19_0610_5. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0700_1
+Warning: No valid test blocks found for Zeelim_23.9.19_0700_1. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0700_2
+Getting errors for Zeelim_23.9.19_0700_3
+Getting errors for Zeelim_23.9.19_0700_4
+Getting errors for Zeelim_23.9.19_0700_5
+Getting errors for Zeelim_23.9.19_0800_1
+Getting errors for Zeelim_23.9.19_0800_2
+Warning: No valid test blocks found for Zeelim_23.9.19_0800_2. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0800_3
+Getting errors for Zeelim_23.9.19_0800_4
+Warning: No valid test blocks found for Zeelim_23.9.19_0800_4. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0800_5
+Getting errors for Zeelim_23.9.19_1410_1
+Getting errors for Zeelim_23.9.19_1410_2
+Getting errors for Zeelim_23.9.19_1410_3
+Warning: No valid test blocks found for Zeelim_23.9.19_1410_3. Skipping metrics.
+Getting errors for Zeelim_23.9.19_1410_4
+Getting errors for Zeelim_23.9.19_1410_5
+Warning: No valid test blocks found for Zeelim_23.9.19_1410_5. Skipping metrics.
+Getting errors for Zeelim_23.9.19_1510_1
+Getting errors for Zeelim_23.9.19_1510_2
+Getting errors for Zeelim_23.9.19_1510_3
+Warning: No valid test blocks found for Zeelim_23.9.19_1510_3. Skipping metrics.
+Getting errors for Zeelim_23.9.19_1510_4
+Getting errors for Zeelim_23.9.19_1510_5
+Getting errors for Zeelim_23.9.19_1610_1
+Getting errors for Zeelim_23.9.19_1610_2
+Warning: No valid test blocks found for Zeelim_23.9.19_1610_2. Skipping metrics.
+Getting errors for Zeelim_23.9.19_1610_3
+Getting errors for Zeelim_23.9.19_1610_4
+Getting errors for Zeelim_23.9.19_1610_5
+Getting errors for Zeelim_12.04.21_1118_1
+Getting errors for Zeelim_12.04.21_1118_2
+Warning: No valid test blocks found for Zeelim_12.04.21_1118_2. Skipping metrics.
+Getting errors for Zeelim_12.04.21_1118_3
+Getting errors for Zeelim_12.04.21_1118_4
+Getting errors for Zeelim_12.04.21_1118_5
+Warning: No valid test blocks found for Zeelim_12.04.21_1118_5. Skipping metrics.
+Getting errors for Zeelim_31.05.21_1516_1
+Getting errors for Zeelim_31.05.21_1516_2
+Getting errors for Zeelim_31.05.21_1516_3
+Warning: No valid test blocks found for Zeelim_31.05.21_1516_3. Skipping metrics.
+Getting errors for Zeelim_31.05.21_1516_4
+Getting errors for Zeelim_31.05.21_1516_5
+Getting errors for Zeelim_31.05.21_1712_1
+Getting errors for Zeelim_31.05.21_1712_2
+Warning: No valid test blocks found for Zeelim_31.05.21_1712_2. Skipping metrics.
+Getting errors for Zeelim_31.05.21_1712_3
+Getting errors for Zeelim_31.05.21_1712_4
+Getting errors for Zeelim_31.05.21_1712_5
+Getting errors for Zeelim_31.05.21_1805_1
+Getting errors for Zeelim_31.05.21_1805_2
+Warning: No valid test blocks found for Zeelim_31.05.21_1805_2. Skipping metrics.
+Getting errors for Zeelim_31.05.21_1805_3
+Getting errors for Zeelim_31.05.21_1805_4
+Getting errors for Zeelim_31.05.21_1805_5
+Saved error maps of model size 9 for 50 flights to 'error_maps_model_size_9.pkl' and 'error_maps_model_size_9.csv'.
+Dataset Loaded
+Using device: cuda
+Loading best model weights from: data/models/best_pixel_resnet18_modified_conv1_unfrozen_grads_size_5_batches_163840_100_epochs.pth
+Getting errors for Zeelim_23.9.19_0610_1
+Getting errors for Zeelim_23.9.19_0610_2
+Getting errors for Zeelim_23.9.19_0610_3
+Getting errors for Zeelim_23.9.19_0610_4
+Warning: No valid test blocks found for Zeelim_23.9.19_0610_4. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0610_5
+Warning: No valid test blocks found for Zeelim_23.9.19_0610_5. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0700_1
+Warning: No valid test blocks found for Zeelim_23.9.19_0700_1. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0700_2
+Getting errors for Zeelim_23.9.19_0700_3
+Getting errors for Zeelim_23.9.19_0700_4
+Getting errors for Zeelim_23.9.19_0700_5
+Getting errors for Zeelim_23.9.19_0800_1
+Getting errors for Zeelim_23.9.19_0800_2
+Warning: No valid test blocks found for Zeelim_23.9.19_0800_2. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0800_3
+Getting errors for Zeelim_23.9.19_0800_4
+Warning: No valid test blocks found for Zeelim_23.9.19_0800_4. Skipping metrics.
+Getting errors for Zeelim_23.9.19_0800_5
+Getting errors for Zeelim_23.9.19_1410_1
+Getting errors for Zeelim_23.9.19_1410_2
+Getting errors for Zeelim_23.9.19_1410_3
+Warning: No valid test blocks found for Zeelim_23.9.19_1410_3. Skipping metrics.
+Getting errors for Zeelim_23.9.19_1410_4
+Getting errors for Zeelim_23.9.19_1410_5
+Warning: No valid test blocks found for Zeelim_23.9.19_1410_5. Skipping metrics.
+Getting errors for Zeelim_23.9.19_1510_1
+Getting errors for Zeelim_23.9.19_1510_2
+Getting errors for Zeelim_23.9.19_1510_3
+Warning: No valid test blocks found for Zeelim_23.9.19_1510_3. Skipping metrics.
+Getting errors for Zeelim_23.9.19_1510_4
+Getting errors for Zeelim_23.9.19_1510_5
+Getting errors for Zeelim_23.9.19_1610_1
+Getting errors for Zeelim_23.9.19_1610_2
+Warning: No valid test blocks found for Zeelim_23.9.19_1610_2. Skipping metrics.
+Getting errors for Zeelim_23.9.19_1610_3
+Getting errors for Zeelim_23.9.19_1610_4
+Getting errors for Zeelim_23.9.19_1610_5
+Getting errors for Zeelim_12.04.21_1118_1
+Getting errors for Zeelim_12.04.21_1118_2
+Warning: No valid test blocks found for Zeelim_12.04.21_1118_2. Skipping metrics.
+Getting errors for Zeelim_12.04.21_1118_3
+Getting errors for Zeelim_12.04.21_1118_4
+Getting errors for Zeelim_12.04.21_1118_5
+Warning: No valid test blocks found for Zeelim_12.04.21_1118_5. Skipping metrics.
+Getting errors for Zeelim_31.05.21_1516_1
+Getting errors for Zeelim_31.05.21_1516_2
+Getting errors for Zeelim_31.05.21_1516_3
+Warning: No valid test blocks found for Zeelim_31.05.21_1516_3. Skipping metrics.
+Getting errors for Zeelim_31.05.21_1516_4
+Getting errors for Zeelim_31.05.21_1516_5
+Getting errors for Zeelim_31.05.21_1712_1
+Getting errors for Zeelim_31.05.21_1712_2
+Warning: No valid test blocks found for Zeelim_31.05.21_1712_2. Skipping metrics.
+Getting errors for Zeelim_31.05.21_1712_3
+Getting errors for Zeelim_31.05.21_1712_4
+Getting errors for Zeelim_31.05.21_1712_5
+Getting errors for Zeelim_31.05.21_1805_1
+Getting errors for Zeelim_31.05.21_1805_2
+Warning: No valid test blocks found for Zeelim_31.05.21_1805_2. Skipping metrics.
+Getting errors for Zeelim_31.05.21_1805_3
+Getting errors for Zeelim_31.05.21_1805_4
+Getting errors for Zeelim_31.05.21_1805_5
+Saved error maps of model size 5 for 50 flights to 'error_maps_model_size_5.pkl' and 'error_maps_model_size_5.csv'.
+run_parallel_model_testers.py: Done!:

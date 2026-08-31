@@ -1,0 +1,101 @@
+Using device: cuda
+Using device: cuda
+Using device: cuda
+Using device: cuda
+Using device: cuda
+Using device: cuda
+Using device: cuda
+Using device: cuda
+Dataset Loaded
+Creating split dataset using absolute spatial blocking...
+Dataset Loaded
+Creating split dataset using absolute spatial blocking...
+Dataset Loaded
+Creating split dataset using absolute spatial blocking...
+Dataset Loaded
+Creating split dataset using absolute spatial blocking...
+Dataset Loaded
+Creating split dataset using absolute spatial blocking...
+Dataset Loaded
+Creating split dataset using absolute spatial blocking...
+Dataset Loaded
+Creating split dataset using absolute spatial blocking...
+Dataset Loaded
+Creating split dataset using absolute spatial blocking...
+Batches per epoch: 161
+Batches per epoch: 91
+Batches per epoch: 280
+Batches per epoch: 320
+Epoch [1/100] - Avg Loss: 2.1057
+Batches per epoch: 356
+Epoch [1] Validation Loss: 2.6560
+Epoch [1/100] - Avg Loss: 1.8318
+Batches per epoch: 325
+Epoch [2/100] - Avg Loss: 1.5417
+Epoch [1] Validation Loss: 2.2480
+Epoch [2] Validation Loss: 2.1581
+Epoch [1/100] - Avg Loss: 1.6986
+Epoch [1] Validation Loss: 2.4585
+Epoch [3/100] - Avg Loss: 1.2038
+Epoch [1/100] - Avg Loss: 1.6212
+Epoch [3] Validation Loss: 1.9481
+Epoch [1] Validation Loss: 2.1625
+Epoch [2/100] - Avg Loss: 1.4256
+Epoch [2] Validation Loss: 2.0800
+Epoch [1/100] - Avg Loss: 1.5944
+Epoch [2/100] - Avg Loss: 1.3251
+Epoch [4/100] - Avg Loss: 0.9910
+Epoch [4] Validation Loss: 2.1951
+Epoch [2] Validation Loss: 2.2114
+Epoch [1] Validation Loss: 2.0436
+Batches per epoch: 240
+Epoch [5/100] - Avg Loss: 0.8252
+Epoch [5] Validation Loss: 1.9757
+Epoch [2/100] - Avg Loss: 1.2488
+Epoch [3/100] - Avg Loss: 1.2132
+Epoch [3] Validation Loss: 1.9003
+Epoch [2] Validation Loss: 1.8281
+Epoch [1/100] - Avg Loss: 2.1909
+Epoch [3/100] - Avg Loss: 1.1393
+Epoch [2/100] - Avg Loss: 1.2507
+Epoch [3] Validation Loss: 2.1815
+Epoch [6/100] - Avg Loss: 0.6732
+Epoch [6] Validation Loss: 2.0905
+Epoch [2] Validation Loss: 1.8486
+Epoch [1] Validation Loss: 2.4965
+Epoch [4/100] - Avg Loss: 1.0101
+Epoch [7/100] - Avg Loss: 0.5745
+Epoch [4] Validation Loss: 2.1413
+Epoch [7] Validation Loss: 2.7450
+Epoch [3/100] - Avg Loss: 1.0680
+Epoch [1/100] - Avg Loss: 1.5950
+Epoch [4/100] - Avg Loss: 0.9960
+Epoch [3] Validation Loss: 1.7104
+Epoch [4] Validation Loss: 1.9832
+Epoch [1] Validation Loss: 2.1328
+Epoch [8/100] - Avg Loss: 0.4992
+Epoch [8] Validation Loss: 2.0854
+Epoch [3/100] - Avg Loss: 1.0967
+Epoch [5/100] - Avg Loss: 0.8767
+Epoch [3] Validation Loss: 1.8997
+Epoch [5] Validation Loss: 1.8459
+Epoch [9/100] - Avg Loss: 0.4222
+Epoch [9] Validation Loss: 2.1009
+Epoch [4/100] - Avg Loss: 0.9410
+Epoch [5/100] - Avg Loss: 0.8762
+Epoch [5] Validation Loss: 1.8225
+Epoch [4] Validation Loss: 1.6307
+Epoch [10/100] - Avg Loss: 0.3525
+Epoch [2/100] - Avg Loss: 1.2959
+Epoch [6/100] - Avg Loss: 0.7540
+Epoch [10] Validation Loss: 2.3047
+Epoch [4/100] - Avg Loss: 0.9809
+Epoch [6] Validation Loss: 1.9856
+Epoch [4] Validation Loss: 1.6043
+Epoch [2] Validation Loss: 1.8940
+Epoch [11/100] - Avg Loss: 0.3028
+Epoch [11] Validation Loss: 2.0436
+Epoch [6/100] - Avg Loss: 0.7846
+Epoch [5/100] - Avg Loss: 0.8364
+Epoch [6] Validation Loss: 1.7542
+run_parallel_models.py: Done!:

@@ -1,0 +1,433 @@
+Using device: cuda
+Using device: cuda
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /home/ofir/.netrc.
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /home/ofir/.netrc.
+wandb: Currently logged in as: levyofi (levyofir) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: Currently logged in as: levyofi (levyofir) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: setting up run x744sg0z
+wandb: setting up run blaihjq4
+wandb: Tracking run with wandb version 0.29.0
+wandb: Run data is saved locally in /home/ofir/Dropbox/Antigravity/Sulami_et_al_ISPRS/Sulami_et_al_Ecology/wandb/run-20260831_180839-x744sg0z
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run ruby-resonance-1
+wandb: ⭐️ View project at https://wandb.ai/levyofir/microclimate-5-163840
+wandb: 🚀 View run at https://wandb.ai/levyofir/microclimate-5-163840/runs/x744sg0z
+wandb: Tracking run with wandb version 0.29.0
+wandb: Run data is saved locally in /home/ofir/Dropbox/Antigravity/Sulami_et_al_ISPRS/Sulami_et_al_Ecology/wandb/run-20260831_180839-blaihjq4
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run pleasant-deluge-1
+wandb: ⭐️ View project at https://wandb.ai/levyofir/microclimate-9-81920
+wandb: 🚀 View run at https://wandb.ai/levyofir/microclimate-9-81920/runs/blaihjq4
+Dataset Loaded
+Creating split dataset using absolute spatial blocking...
+Dataset Loaded
+Creating split dataset using absolute spatial blocking...
+Batches per epoch: 12
+Epoch [1/100] - Avg Loss: 2.2019
+Epoch [1] Validation Loss: 3.9484
+Epoch [2/100] - Avg Loss: 1.8087
+Epoch [2] Validation Loss: 3.2301
+Epoch [3/100] - Avg Loss: 1.6600
+Epoch [3] Validation Loss: 2.5290
+Batches per epoch: 19
+Epoch [4/100] - Avg Loss: 1.5649
+Epoch [4] Validation Loss: 2.2789
+Epoch [5/100] - Avg Loss: 1.4972
+Epoch [5] Validation Loss: 2.2371
+Epoch [6/100] - Avg Loss: 1.4490
+Epoch [6] Validation Loss: 2.2101
+Epoch [1/100] - Avg Loss: 2.1238
+Epoch [1] Validation Loss: 3.8914
+Epoch [7/100] - Avg Loss: 1.4034
+Epoch [7] Validation Loss: 2.2548
+Epoch [8/100] - Avg Loss: 1.3620
+Epoch [8] Validation Loss: 2.2443
+Epoch [2/100] - Avg Loss: 1.7636
+Epoch [9/100] - Avg Loss: 1.3292
+Epoch [9] Validation Loss: 2.1883
+Epoch [2] Validation Loss: 2.6701
+Epoch [10/100] - Avg Loss: 1.2999
+Epoch [10] Validation Loss: 2.2239
+Epoch [11/100] - Avg Loss: 1.2719
+Epoch [11] Validation Loss: 2.2925
+Epoch [3/100] - Avg Loss: 1.6429
+Epoch [3] Validation Loss: 2.3931
+Epoch [12/100] - Avg Loss: 1.2491
+Epoch [12] Validation Loss: 2.1820
+Epoch [13/100] - Avg Loss: 1.2225
+Epoch [13] Validation Loss: 2.1701
+Epoch [14/100] - Avg Loss: 1.1986
+Epoch [14] Validation Loss: 2.2183
+Epoch [4/100] - Avg Loss: 1.5672
+Epoch [4] Validation Loss: 2.3687
+Epoch [15/100] - Avg Loss: 1.1792
+Epoch [15] Validation Loss: 2.1613
+Epoch [16/100] - Avg Loss: 1.1579
+Epoch [16] Validation Loss: 2.1663
+Epoch [5/100] - Avg Loss: 1.5132
+Epoch [17/100] - Avg Loss: 1.1374
+Epoch [17] Validation Loss: 2.1246
+Epoch [5] Validation Loss: 2.3026
+Epoch [18/100] - Avg Loss: 1.1162
+Epoch [18] Validation Loss: 2.2321
+Epoch [19/100] - Avg Loss: 1.1021
+Epoch [19] Validation Loss: 2.2975
+Epoch [6/100] - Avg Loss: 1.4673
+Epoch [6] Validation Loss: 2.2642
+Epoch [20/100] - Avg Loss: 1.0928
+Epoch [20] Validation Loss: 2.1175
+Epoch [21/100] - Avg Loss: 1.0653
+Epoch [21] Validation Loss: 2.1328
+Epoch [22/100] - Avg Loss: 1.0485
+Epoch [22] Validation Loss: 2.2121
+Epoch [7/100] - Avg Loss: 1.4303
+Epoch [7] Validation Loss: 2.2622
+Epoch [23/100] - Avg Loss: 1.0317
+Epoch [23] Validation Loss: 2.2140
+Epoch [24/100] - Avg Loss: 1.0167
+Epoch [24] Validation Loss: 2.1123
+Epoch [8/100] - Avg Loss: 1.3960
+Epoch [25/100] - Avg Loss: 1.0069
+Epoch [25] Validation Loss: 2.2138
+Epoch [8] Validation Loss: 2.2123
+Epoch [26/100] - Avg Loss: 0.9877
+Epoch [26] Validation Loss: 2.1499
+Epoch [27/100] - Avg Loss: 0.9768
+Epoch [27] Validation Loss: 2.1811
+Epoch [9/100] - Avg Loss: 1.3687
+Epoch [9] Validation Loss: 2.2320
+Epoch [28/100] - Avg Loss: 0.9605
+Epoch [28] Validation Loss: 2.1691
+Epoch [29/100] - Avg Loss: 0.9500
+Epoch [29] Validation Loss: 2.0943
+Epoch [30/100] - Avg Loss: 0.9394
+Epoch [10/100] - Avg Loss: 1.3427
+Epoch [30] Validation Loss: 2.1559
+Epoch [10] Validation Loss: 2.1879
+Epoch [31/100] - Avg Loss: 0.9244
+Epoch [31] Validation Loss: 2.1008
+Epoch [32/100] - Avg Loss: 0.9049
+Epoch [32] Validation Loss: 2.1203
+Epoch [11/100] - Avg Loss: 1.3173
+Epoch [33/100] - Avg Loss: 0.8943
+Epoch [11] Validation Loss: 2.2324
+Epoch [33] Validation Loss: 2.1327
+Epoch [34/100] - Avg Loss: 0.8901
+Epoch [34] Validation Loss: 2.1366
+Epoch [35/100] - Avg Loss: 0.8814
+Epoch [35] Validation Loss: 2.1374
+Epoch [12/100] - Avg Loss: 1.2919
+Epoch [12] Validation Loss: 2.2259
+Epoch [36/100] - Avg Loss: 0.8635
+Epoch [36] Validation Loss: 2.1767
+Epoch [37/100] - Avg Loss: 0.8542
+Epoch [37] Validation Loss: 2.1413
+Epoch [38/100] - Avg Loss: 0.8504
+Epoch [13/100] - Avg Loss: 1.2756
+Epoch [38] Validation Loss: 2.1332
+Epoch [13] Validation Loss: 2.1618
+Epoch [39/100] - Avg Loss: 0.8419
+Epoch [39] Validation Loss: 2.1020
+Epoch [40/100] - Avg Loss: 0.8227
+Epoch [40] Validation Loss: 2.1253
+Epoch [14/100] - Avg Loss: 1.2525
+Epoch [41/100] - Avg Loss: 0.8187
+Epoch [41] Validation Loss: 2.2049
+Epoch [14] Validation Loss: 2.1603
+Epoch [42/100] - Avg Loss: 0.8056
+Epoch [42] Validation Loss: 2.1136
+Epoch [43/100] - Avg Loss: 0.7976
+Epoch [43] Validation Loss: 2.1500
+Epoch [15/100] - Avg Loss: 1.2321
+Epoch [15] Validation Loss: 2.1797
+Epoch [44/100] - Avg Loss: 0.7827
+Epoch [44] Validation Loss: 2.1335
+Epoch [45/100] - Avg Loss: 0.7835
+Epoch [45] Validation Loss: 2.1967
+Epoch [46/100] - Avg Loss: 0.7764
+Epoch [46] Validation Loss: 2.2160
+Epoch [16/100] - Avg Loss: 1.2121
+Epoch [16] Validation Loss: 2.1318
+Epoch [47/100] - Avg Loss: 0.7612
+Epoch [47] Validation Loss: 2.1255
+Epoch [48/100] - Avg Loss: 0.7623
+Epoch [48] Validation Loss: 2.1003
+Epoch [49/100] - Avg Loss: 0.7498
+Epoch [17/100] - Avg Loss: 1.1954
+Epoch [49] Validation Loss: 2.1210
+Epoch [17] Validation Loss: 2.1375
+Epoch [50/100] - Avg Loss: 0.7429
+Epoch [50] Validation Loss: 2.1223
+Epoch [51/100] - Avg Loss: 0.7356
+Epoch [51] Validation Loss: 2.2838
+Epoch [18/100] - Avg Loss: 1.1786
+Epoch [52/100] - Avg Loss: 0.7232
+Epoch [18] Validation Loss: 2.0717
+Epoch [52] Validation Loss: 2.0847
+Epoch [53/100] - Avg Loss: 0.7153
+Epoch [53] Validation Loss: 2.1164
+Epoch [54/100] - Avg Loss: 0.7074
+Epoch [54] Validation Loss: 2.1474
+Epoch [19/100] - Avg Loss: 1.1598
+Epoch [19] Validation Loss: 2.0864
+Epoch [55/100] - Avg Loss: 0.7039
+Epoch [55] Validation Loss: 2.1589
+Epoch [56/100] - Avg Loss: 0.6948
+Epoch [56] Validation Loss: 2.1232
+Epoch [57/100] - Avg Loss: 0.6955
+Epoch [20/100] - Avg Loss: 1.1458
+Epoch [57] Validation Loss: 2.2464
+Epoch [20] Validation Loss: 2.0718
+Epoch [58/100] - Avg Loss: 0.6878
+Epoch [58] Validation Loss: 2.1497
+Epoch [59/100] - Avg Loss: 0.6771
+Epoch [59] Validation Loss: 2.0844
+Epoch [21/100] - Avg Loss: 1.1289
+Epoch [21] Validation Loss: 2.0480
+Epoch [60/100] - Avg Loss: 0.6761
+Epoch [60] Validation Loss: 2.1275
+Epoch [61/100] - Avg Loss: 0.6693
+Epoch [61] Validation Loss: 2.1096
+Epoch [62/100] - Avg Loss: 0.6584
+Epoch [62] Validation Loss: 2.2403
+Epoch [22/100] - Avg Loss: 1.1124
+Epoch [22] Validation Loss: 2.0407
+Epoch [63/100] - Avg Loss: 0.6567
+Epoch [63] Validation Loss: 2.1241
+Epoch [64/100] - Avg Loss: 0.6449
+Epoch [64] Validation Loss: 2.1237
+Epoch [23/100] - Avg Loss: 1.0977
+Epoch [65/100] - Avg Loss: 0.6399
+Epoch [65] Validation Loss: 2.1174
+Epoch [23] Validation Loss: 2.0299
+Epoch [66/100] - Avg Loss: 0.6375
+Epoch [66] Validation Loss: 2.1192
+Epoch [67/100] - Avg Loss: 0.6437
+Epoch [67] Validation Loss: 2.0738
+Epoch [24/100] - Avg Loss: 1.0834
+Epoch [24] Validation Loss: 1.9939
+Epoch [68/100] - Avg Loss: 0.6288
+Epoch [68] Validation Loss: 2.2073
+Epoch [69/100] - Avg Loss: 0.6243
+Epoch [69] Validation Loss: 2.1080
+Epoch [70/100] - Avg Loss: 0.6173
+Epoch [25/100] - Avg Loss: 1.0690
+Epoch [70] Validation Loss: 2.1135
+Epoch [25] Validation Loss: 2.0216
+Epoch [71/100] - Avg Loss: 0.6109
+Epoch [71] Validation Loss: 2.1106
+Epoch [72/100] - Avg Loss: 0.6109
+Epoch [72] Validation Loss: 2.0671
+Epoch [26/100] - Avg Loss: 1.0567
+Epoch [26] Validation Loss: 1.9697
+Epoch [73/100] - Avg Loss: 0.6001
+Epoch [73] Validation Loss: 2.1627
+Epoch [74/100] - Avg Loss: 0.5957
+Epoch [74] Validation Loss: 2.1223
+Epoch [75/100] - Avg Loss: 0.5937
+Epoch [75] Validation Loss: 2.3568
+Epoch [27/100] - Avg Loss: 1.0440
+Epoch [27] Validation Loss: 1.9708
+Epoch [76/100] - Avg Loss: 0.6055
+Epoch [76] Validation Loss: 2.1127
+Epoch [77/100] - Avg Loss: 0.5919
+Epoch [77] Validation Loss: 2.1572
+Epoch [28/100] - Avg Loss: 1.0327
+Epoch [78/100] - Avg Loss: 0.5962
+Epoch [28] Validation Loss: 1.9535
+Epoch [78] Validation Loss: 2.1791
+Epoch [79/100] - Avg Loss: 0.5847
+Epoch [79] Validation Loss: 2.1229
+Epoch [80/100] - Avg Loss: 0.5767
+Epoch [80] Validation Loss: 2.1098
+Epoch [29/100] - Avg Loss: 1.0176
+Epoch [29] Validation Loss: 1.9429
+Epoch [81/100] - Avg Loss: 0.5691
+Epoch [81] Validation Loss: 2.1624
+Epoch [82/100] - Avg Loss: 0.5615
+Epoch [82] Validation Loss: 2.1400
+Epoch [30/100] - Avg Loss: 1.0093
+Epoch [83/100] - Avg Loss: 0.5583
+Epoch [83] Validation Loss: 2.2060
+Epoch [30] Validation Loss: 1.9401
+Epoch [84/100] - Avg Loss: 0.5521
+Epoch [84] Validation Loss: 2.1374
+Epoch [85/100] - Avg Loss: 0.5558
+Epoch [85] Validation Loss: 2.1161
+Epoch [31/100] - Avg Loss: 0.9964
+Epoch [31] Validation Loss: 1.9567
+Epoch [86/100] - Avg Loss: 0.5576
+Epoch [86] Validation Loss: 2.1277
+Epoch [87/100] - Avg Loss: 0.5527
+Epoch [87] Validation Loss: 2.1899
+Epoch [88/100] - Avg Loss: 0.5468
+Epoch [32/100] - Avg Loss: 0.9855
+Epoch [88] Validation Loss: 2.0842
+Epoch [32] Validation Loss: 1.9593
+Epoch [89/100] - Avg Loss: 0.5391
+Epoch [89] Validation Loss: 2.1419
+Epoch [90/100] - Avg Loss: 0.5413
+Epoch [90] Validation Loss: 2.2078
+Epoch [33/100] - Avg Loss: 0.9736
+Epoch [33] Validation Loss: 1.9697
+Epoch [91/100] - Avg Loss: 0.5378
+Epoch [91] Validation Loss: 2.1689
+Epoch [92/100] - Avg Loss: 0.5357
+Epoch [92] Validation Loss: 2.0803
+Epoch [93/100] - Avg Loss: 0.5293
+Epoch [93] Validation Loss: 2.1613
+Epoch [34/100] - Avg Loss: 0.9664
+Epoch [34] Validation Loss: 1.8902
+Epoch [94/100] - Avg Loss: 0.5208
+Epoch [94] Validation Loss: 2.1337
+Epoch [95/100] - Avg Loss: 0.5186
+Epoch [95] Validation Loss: 2.1097
+Epoch [35/100] - Avg Loss: 0.9527
+Epoch [96/100] - Avg Loss: 0.5276
+Epoch [35] Validation Loss: 1.8798
+Epoch [96] Validation Loss: 2.1566
+Epoch [97/100] - Avg Loss: 0.5097
+Epoch [97] Validation Loss: 2.1346
+Epoch [98/100] - Avg Loss: 0.5150
+Epoch [98] Validation Loss: 2.1046
+Epoch [36/100] - Avg Loss: 0.9432
+Epoch [36] Validation Loss: 1.9294
+Epoch [99/100] - Avg Loss: 0.5050
+Epoch [99] Validation Loss: 2.1538
+Epoch [100/100] - Avg Loss: 0.5022
+Epoch [100] Validation Loss: 2.1929
+[1;34mwandb[0m: 
+[1;34mwandb[0m: 🚀 View run [33mpleasant-deluge-1[0m at: [34mhttps://wandb.ai/levyofir/microclimate-9-81920/runs/blaihjq4[0m
+[1;34mwandb[0m: Find logs at: [1;35mwandb/run-20260831_180839-blaihjq4/logs[0m
+Epoch [37/100] - Avg Loss: 0.9403
+Epoch [37] Validation Loss: 2.0776
+Epoch [38/100] - Avg Loss: 0.9322
+Epoch [38] Validation Loss: 1.8461
+Epoch [39/100] - Avg Loss: 0.9175
+Epoch [39] Validation Loss: 1.8672
+Epoch [40/100] - Avg Loss: 0.9074
+Epoch [40] Validation Loss: 1.8650
+Epoch [41/100] - Avg Loss: 0.9035
+Epoch [41] Validation Loss: 1.8696
+Epoch [42/100] - Avg Loss: 0.8941
+Epoch [42] Validation Loss: 1.8382
+Epoch [43/100] - Avg Loss: 0.8886
+Epoch [43] Validation Loss: 1.8309
+Epoch [44/100] - Avg Loss: 0.8780
+Epoch [44] Validation Loss: 1.8477
+Epoch [45/100] - Avg Loss: 0.8711
+Epoch [45] Validation Loss: 1.8772
+Epoch [46/100] - Avg Loss: 0.8688
+Epoch [46] Validation Loss: 1.8263
+Epoch [47/100] - Avg Loss: 0.8588
+Epoch [47] Validation Loss: 1.8153
+Epoch [48/100] - Avg Loss: 0.8511
+Epoch [48] Validation Loss: 1.8356
+Epoch [49/100] - Avg Loss: 0.8465
+Epoch [49] Validation Loss: 1.8009
+Epoch [50/100] - Avg Loss: 0.8374
+Epoch [50] Validation Loss: 1.8582
+Epoch [51/100] - Avg Loss: 0.8393
+Epoch [51] Validation Loss: 1.8575
+Epoch [52/100] - Avg Loss: 0.8289
+Epoch [52] Validation Loss: 1.8084
+Epoch [53/100] - Avg Loss: 0.8216
+Epoch [53] Validation Loss: 1.7808
+Epoch [54/100] - Avg Loss: 0.8151
+Epoch [54] Validation Loss: 1.7822
+Epoch [55/100] - Avg Loss: 0.8127
+Epoch [55] Validation Loss: 1.8009
+Epoch [56/100] - Avg Loss: 0.8047
+Epoch [56] Validation Loss: 1.8989
+Epoch [57/100] - Avg Loss: 0.8020
+Epoch [57] Validation Loss: 1.8367
+Epoch [58/100] - Avg Loss: 0.7978
+Epoch [58] Validation Loss: 1.7741
+Epoch [59/100] - Avg Loss: 0.7959
+Epoch [59] Validation Loss: 1.7733
+Epoch [60/100] - Avg Loss: 0.7866
+Epoch [60] Validation Loss: 1.8042
+Epoch [61/100] - Avg Loss: 0.7801
+Epoch [61] Validation Loss: 1.8126
+Epoch [62/100] - Avg Loss: 0.7784
+Epoch [62] Validation Loss: 1.7553
+Epoch [63/100] - Avg Loss: 0.7769
+Epoch [63] Validation Loss: 1.8579
+Epoch [64/100] - Avg Loss: 0.7684
+Epoch [64] Validation Loss: 1.7988
+Epoch [65/100] - Avg Loss: 0.7631
+Epoch [65] Validation Loss: 1.7634
+Epoch [66/100] - Avg Loss: 0.7593
+Epoch [66] Validation Loss: 1.7664
+Epoch [67/100] - Avg Loss: 0.7624
+Epoch [67] Validation Loss: 1.7392
+Epoch [68/100] - Avg Loss: 0.7515
+Epoch [68] Validation Loss: 1.7866
+Epoch [69/100] - Avg Loss: 0.7538
+Epoch [69] Validation Loss: 1.7851
+Epoch [70/100] - Avg Loss: 0.7465
+Epoch [70] Validation Loss: 1.7657
+Epoch [71/100] - Avg Loss: 0.7386
+Epoch [71] Validation Loss: 1.7238
+Epoch [72/100] - Avg Loss: 0.7340
+Epoch [72] Validation Loss: 1.7535
+Epoch [73/100] - Avg Loss: 0.7329
+Epoch [73] Validation Loss: 1.7546
+Epoch [74/100] - Avg Loss: 0.7313
+Epoch [74] Validation Loss: 1.7833
+Epoch [75/100] - Avg Loss: 0.7259
+Epoch [75] Validation Loss: 1.7607
+Epoch [76/100] - Avg Loss: 0.7269
+Epoch [76] Validation Loss: 1.7481
+Epoch [77/100] - Avg Loss: 0.7198
+Epoch [77] Validation Loss: 1.7440
+Epoch [78/100] - Avg Loss: 0.7283
+Epoch [78] Validation Loss: 1.7220
+Epoch [79/100] - Avg Loss: 0.7149
+Epoch [79] Validation Loss: 1.7775
+Epoch [80/100] - Avg Loss: 0.7115
+Epoch [80] Validation Loss: 1.7897
+Epoch [81/100] - Avg Loss: 0.7086
+Epoch [81] Validation Loss: 1.7453
+Epoch [82/100] - Avg Loss: 0.7074
+Epoch [82] Validation Loss: 1.8787
+Epoch [83/100] - Avg Loss: 0.7028
+Epoch [83] Validation Loss: 1.7698
+Epoch [84/100] - Avg Loss: 0.6997
+Epoch [84] Validation Loss: 1.7704
+Epoch [85/100] - Avg Loss: 0.6958
+Epoch [85] Validation Loss: 1.7628
+Epoch [86/100] - Avg Loss: 0.6951
+Epoch [86] Validation Loss: 1.7553
+Epoch [87/100] - Avg Loss: 0.6928
+Epoch [87] Validation Loss: 1.8368
+Epoch [88/100] - Avg Loss: 0.6894
+Epoch [88] Validation Loss: 1.7409
+Epoch [89/100] - Avg Loss: 0.6889
+Epoch [89] Validation Loss: 1.7707
+Epoch [90/100] - Avg Loss: 0.6850
+Epoch [90] Validation Loss: 1.7436
+Epoch [91/100] - Avg Loss: 0.6810
+Epoch [91] Validation Loss: 1.7186
+Epoch [92/100] - Avg Loss: 0.6775
+Epoch [92] Validation Loss: 1.7264
+Epoch [93/100] - Avg Loss: 0.6749
+Epoch [93] Validation Loss: 1.7495
+Epoch [94/100] - Avg Loss: 0.6708
+Epoch [94] Validation Loss: 1.7912
+Epoch [95/100] - Avg Loss: 0.6761
+Epoch [95] Validation Loss: 1.7442
+Epoch [96/100] - Avg Loss: 0.6722
+Epoch [96] Validation Loss: 1.7855
+Epoch [97/100] - Avg Loss: 0.6660
+Epoch [97] Validation Loss: 1.7624
+Epoch [98/100] - Avg Loss: 0.6662
+Epoch [98] Validation Loss: 1.7815
+Epoch [99/100] - Avg Loss: 0.6636
+Epoch [99] Validation Loss: 1.7630
+Epoch [100/100] - Avg Loss: 0.6608
+Epoch [100] Validation Loss: 1.7348
+[1;34mwandb[0m: 
+[1;34mwandb[0m: 🚀 View run [33mruby-resonance-1[0m at: [34mhttps://wandb.ai/levyofir/microclimate-5-163840/runs/x744sg0z[0m
+[1;34mwandb[0m: Find logs at: [1;35mwandb/run-20260831_180839-x744sg0z/logs[0m
+run_parallel_models.py: Done!:

@@ -1,0 +1,10 @@
+*.pkl
+*.tif
+*.pt
+*.pth
+data/models/
+final_isprs_evaluation_outputs/best_models/
+final_isprs_evaluation_outputs/pkl_maps/
+predicted_maps/
+wandb/
+__pycache__/

@@ -18,7 +18,7 @@ from torch.utils.data import Dataset, DataLoader
 import torch.optim as optim
 import torch.nn.functional as F
 
-from dataset_creator import Dataset
+from stage_1_dataset_creator import Dataset
 
 trainset_path = 'data/trainset_ofir.pkl'
 testset_path = 'data/testset_ofir.pkl'

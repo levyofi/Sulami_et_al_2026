@@ -3,7 +3,7 @@ import argparse
 import glob
 from MicroclimateModelAnalysis import MicroclimateModelAnalysis
 from MicroclimateModelAnalysis import get_device
-from dataset_creator import Dataset
+from stage_1_dataset_creator import Dataset
 
 # -------------- #
 # Argument Parser #
@@ -15,8 +15,10 @@ args = parser.parse_args()
 #maps_folder = '/big_data/idan/complete_subimages_cropped' #location on old server
 #maps_folder = "/data/idan/complete_subimages_cropped" #location on new server
 
-maps_folder = os.path.expanduser("data/submaps_cropped")
-models_folder = os.path.expanduser('models')
+maps_folder = "/data/idan/complete_subimages_cropped"
+if not os.path.exists(maps_folder):
+    maps_folder = os.path.expanduser("data/submaps_cropped")
+models_folder = os.path.expanduser('data/models')
 # load the training data
 trainset_path = os.path.expanduser('data/trainset_ofir.pkl')
 # check the range of temperatures in each train map

@@ -1,8 +1,9 @@
+import sys
 import numpy as np
 import pandas as pd
 from datetime import datetime
 
-from dataset_creator import Dataset
+from stage_1_dataset_creator import Dataset
 from models import ResNet
 import torch
 from torch import nn
@@ -19,7 +20,7 @@ from MicroclimateModelAnalysis import get_device
 class TrainModel:
 
     def __init__(self, model, data_loader, num_epochs, spatial_size, batch_size, optimizer='adam', lr=0.0001, momentum=0.9,
-                 criterion=nn.MSELoss(), val_loader=None, early_stop=False, extended_name=None, device='cuda'):
+                 criterion=nn.MSELoss(), val_loader=None, early_stop=False, extended_name=None, device='cpu'):
         self.device = torch.device(device)
         self.model = model.to(self.device)
         self.data_loader = data_loader
@@ -63,6 +64,9 @@ class TrainModel:
                 inputs, met_data, labels = (chunk.to(self.device) for chunk in data)
                 labels = labels.float()
                 self.optimizer.zero_grad()
+                if inputs.dim() != 4:
+                    print(f"Inputs shape: {inputs.shape}")
+                    sys.exit(1)
                 outputs = self.model(inputs, met_data)
                 loss = self.criterion(outputs, labels)
                 loss.backward()
@@ -118,8 +122,11 @@ class TrainModel:
         val_loss = 0
         with torch.no_grad():
             for data in self.val_loader:
-                inputs, met_data, labels = list(map(lambda chunk: chunk.to(self.device), data))
+                inputs, met_data, labels = tuple(chunk.to(self.device) if hasattr(chunk, 'to') else torch.tensor(chunk, dtype=torch.float32).to(self.device) for chunk in data)
                 labels = labels.float()
+                if inputs.dim() != 4:
+                    print(f"Inputs shape: {inputs.shape}")
+                    sys.exit(1)
                 outputs = self.model(inputs, met_data)
                 val_loss += self.criterion(outputs, labels).item()
         val_loss /= len(self.val_loader)
@@ -137,7 +144,7 @@ class TrainModel:
         epochs = epochs if epochs else self.epochs
         if model_name=="":
             model_name = '_'.join(self.model_name.split('_')[:-2]) + f'_{epochs}_epochs'
-        torch.save(self.model.state_dict(), f'/data/models/{model_name}.pth')
+        torch.save(self.model.state_dict(), f'data/models/{model_name}.pth')
 
     def log_summary_to_csv(self, best_val_loss, best_epoch_loss, early_stopped):
         import csv
@@ -222,15 +229,15 @@ def main():
     trainset = Dataset.load_data(trainset_path)
     print("Dataset Loaded")
 
-    print("Creating split dataset...")
-    split_dataset = trainset.split_maps_with_overlap(
+    print("Creating split dataset using absolute spatial blocking...")
+    # Using 50m block size, 6m buffer zone based on real world coordinates
+    train_data, val_data = trainset.split_maps_spatially_blocked(
         chunk_size=spatial_size,
         overlap=int(spatial_size - spatial_size * 3 / 4),
-        to_pixel=True
-    )
-    # Now, split at the patch level
-    train_data, val_data = train_test_split(
-        split_dataset, test_size=0.2, random_state=42, shuffle=True
+        block_size_m=50,
+        buffer_size_m=6,
+        to_pixel=True,
+        role='train'
     )
 
     trainloader = DataLoader(train_data, batch_size=batch_size, shuffle=True, pin_memory=True)

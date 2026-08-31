@@ -4,7 +4,7 @@ import torch
 import rasterio as rs
 import pandas as pd
 from torch.utils.data import DataLoader
-from dataset_creator import Dataset
+from stage_1_dataset_creator import Dataset
 import os
 import pickle
 import matplotlib.pyplot as plt
@@ -30,13 +30,34 @@ class MicroclimateModelAnalysis:
         self.error_maps = {}
 
     def get_best_model(self):
+        batch_sizes = {5: 163840, 9: 81920, 15: 4096, 21: 2048, 31: 1024, 47: 1024, 63: 1024, 81: 1024}
+        batch_size = batch_sizes.get(self.map_size, 64)
+        
         pattern = os.path.join(
             self.models_folder,
-            f"best_pixel*size_{self.map_size}_*100_epochs.pth"
+            f"best_pixel*size_{self.map_size}_batches_{batch_size}_100_epochs.pth"
         )
-        model_path = glob.glob(pattern)
+        model_paths = glob.glob(pattern)
+        if not model_paths:
+            # Fallback to any best_pixel checkpoint for this spatial size
+            pattern = os.path.join(
+                self.models_folder,
+                f"best_pixel*size_{self.map_size}_*100_epochs.pth"
+            )
+            model_paths = glob.glob(pattern)
+        if not model_paths:
+            pattern = os.path.join(
+                self.models_folder,
+                f"*pixel*size_{self.map_size}_*100_epochs.pth"
+            )
+            model_paths = glob.glob(pattern)
+        if not model_paths:
+            raise FileNotFoundError(f"No model found matching pattern: {pattern}")
+        
+        model_path = sorted(model_paths)[-1]
+        print(f"Loading best model weights from: {model_path}")
         resnet = ResNet(spatial_size=self.map_size).to(self.device)
-        model_checkpoint = torch.load(model_path[0], map_location=self.device, weights_only=True)
+        model_checkpoint = torch.load(model_path, map_location=self.device, weights_only=True)
         resnet.load_state_dict(model_checkpoint)
         self.model = resnet
 
@@ -214,6 +235,64 @@ class MicroclimateModelAnalysis:
         # Calculate error map
         self.error_maps[flight] = shifted_predicted_map - true_map
 
+    def get_test_block_mask(self, flight, shape):
+        import hashlib
+        import torch
+        
+        H, W = shape
+        mask = torch.zeros(shape, dtype=torch.bool)
+        meta = self.predicted_maps_raster_metadata.get(flight)
+        if not meta:
+            import rasterio as rs
+            import os
+            # Try to load it from the original raster
+            try:
+                raster_path = os.path.join(self.maps_folder, flight[:-2], f'{self.map_types[0]}_{flight[-1]}.tif')
+                with rs.open(raster_path) as src:
+                    meta = src.meta.copy()
+                self.predicted_maps_raster_metadata[flight] = meta
+            except Exception as e:
+                print(f"Failed to load metadata for {flight}: {e}")
+                return ~mask
+                
+        transform = meta['transform']
+        
+        # Adjust transform for the cropped predicted map size
+        # Original size
+        orig_h, orig_w = meta['height'], meta['width']
+        crop_top = (orig_h - H) // 2
+        crop_left = (orig_w - W) // 2
+        
+        j, i = torch.meshgrid(torch.arange(W), torch.arange(H), indexing='xy')
+        
+        # Add the crop offset to the pixels
+        j = j + crop_left
+        i = i + crop_top
+        
+        # Calculate real world coordinates
+        x = transform.c + j * transform.a + i * transform.b
+        y = transform.f + j * transform.d + i * transform.e
+        
+        block_size_m = 50
+        buffer_size_m = 6
+        
+        block_x = torch.floor(x / block_size_m).to(torch.int32)
+        block_y = torch.floor(y / block_size_m).to(torch.int32)
+        
+        unique_blocks = torch.unique(torch.stack((block_x.flatten(), block_y.flatten()), dim=1), dim=0)
+        
+        for b in unique_blocks:
+            bx, by = b[0].item(), b[1].item()
+            b_hash = int(hashlib.md5(f"{bx}_{by}".encode()).hexdigest(), 16) % 100
+            if b_hash < 15: # Test block allocation (0-14 out of 100)
+                b_mask = (block_x == bx) & (block_y == by)
+                dist_x = torch.minimum(x - bx * block_size_m, (bx + 1) * block_size_m - x)
+                dist_y = torch.minimum(y - by * block_size_m, (by + 1) * block_size_m - y)
+                valid_buffer = (dist_x >= buffer_size_m) & (dist_y >= buffer_size_m)
+                mask |= (b_mask & valid_buffer)
+        
+        return mask
+
     def calculate_and_save_all_error_maps(self, maps_csv, pkl_filename=None, csv_filename=None):
         """Calculates error maps for all flights and saves them to a pickle file."""
         # List to store error statistics
@@ -224,15 +303,32 @@ class MicroclimateModelAnalysis:
             for i in range(1, 6):
                 map_name = f'{test_map}_{i}'
                 print(f"Getting errors for {map_name}")
-                self.calculate_model_error_map(map_name)
+                try:
+                    self.calculate_model_error_map(map_name)
+                except Exception as e:
+                    print(f"Warning: Skipping {map_name} due to missing data file: {e}")
+                    continue
 
                 # Get the error map
                 error_map = self.error_maps[map_name]
 
+                # Get test block mask
+                test_mask = self.get_test_block_mask(map_name, error_map.shape)
+                # Ensure mask is on the same device
+                test_mask = test_mask.to(error_map.device)
+
+                # Get errors only for the valid test blocks
+                valid_errors = error_map[test_mask]
+                
+                if len(valid_errors) == 0:
+                    print(f"Warning: No valid test blocks found for {map_name}. Skipping metrics.")
+                    continue
+
                 # Calculate metrics
-                mean_error = torch.nanmean(error_map).item()
-                mean_abs_error = torch.nanmean(torch.abs(error_map)).item()
-                mean_sq_error = torch.nanmean(error_map ** 2).item()
+                n_pixels = (~torch.isnan(valid_errors)).sum().item()
+                mean_error = torch.nanmean(valid_errors).item()
+                mean_abs_error = torch.nanmean(torch.abs(valid_errors)).item()
+                mean_sq_error = torch.nanmean(valid_errors ** 2).item()
 
                 # Save metrics
                 error_stats.append({
@@ -241,7 +337,8 @@ class MicroclimateModelAnalysis:
                     "ME": mean_error,
                     "MAE": mean_abs_error,
                     "MSE": mean_sq_error,
-                    "model_size": self.map_size
+                    "model_size": self.map_size,
+                    "N": n_pixels
                 })
 
                 #----- Get shade/open errors --- #
@@ -250,10 +347,18 @@ class MicroclimateModelAnalysis:
                 shade_tensor = torch.tensor(shade_tensor, dtype=torch.bool)
 
                 # ---- Calculate statistics for shaded pixels ----
-                error_shade = error_map[shade_tensor]
-                mean_error_shade = torch.nanmean(error_shade).item()
-                mean_abs_error_shade = torch.nanmean(torch.abs(error_shade)).item()
-                mean_sq_error_shade = torch.nanmean(error_shade ** 2).item()
+                # Combine shade mask with test block mask
+                valid_shade_mask = shade_tensor.to(error_map.device) & test_mask
+                error_shade = error_map[valid_shade_mask]
+                
+                if len(error_shade) > 0:
+                    n_shade = (~torch.isnan(error_shade)).sum().item()
+                    mean_error_shade = torch.nanmean(error_shade).item()
+                    mean_abs_error_shade = torch.nanmean(torch.abs(error_shade)).item()
+                    mean_sq_error_shade = torch.nanmean(error_shade ** 2).item()
+                else:
+                    n_shade = 0
+                    mean_error_shade, mean_abs_error_shade, mean_sq_error_shade = float('nan'), float('nan'), float('nan')
 
                 error_stats.append({
                     "flight": map_name,
@@ -261,14 +366,22 @@ class MicroclimateModelAnalysis:
                     "ME": mean_error_shade,
                     "MAE": mean_abs_error_shade,
                     "MSE": mean_sq_error_shade,
-                    "model_size": self.map_size
+                    "model_size": self.map_size,
+                    "N": n_shade
                 })
 
                 # ---- Calculate statistics for open pixels ----
-                error_open = error_map[~shade_tensor]
-                mean_error_open = torch.nanmean(error_open).item()
-                mean_abs_error_open = torch.nanmean(torch.abs(error_open)).item()
-                mean_sq_error_open = torch.nanmean(error_open ** 2).item()
+                valid_open_mask = (~shade_tensor.to(error_map.device)) & test_mask
+                error_open = error_map[valid_open_mask]
+                
+                if len(error_open) > 0:
+                    n_open = (~torch.isnan(error_open)).sum().item()
+                    mean_error_open = torch.nanmean(error_open).item()
+                    mean_abs_error_open = torch.nanmean(torch.abs(error_open)).item()
+                    mean_sq_error_open = torch.nanmean(error_open ** 2).item()
+                else:
+                    n_open = 0
+                    mean_error_open, mean_abs_error_open, mean_sq_error_open = float('nan'), float('nan'), float('nan')
 
                 error_stats.append({
                     "flight": map_name,
@@ -276,7 +389,8 @@ class MicroclimateModelAnalysis:
                     "ME": mean_error_open,
                     "MAE": mean_abs_error_open,
                     "MSE": mean_sq_error_open,
-                    "model_size": self.map_size
+                    "model_size": self.map_size,
+                    "N": n_open
                 })
 
         # Define filenames

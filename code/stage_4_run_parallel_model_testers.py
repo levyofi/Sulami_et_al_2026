@@ -12,8 +12,8 @@ def launchTask(script):
 # ------------------------- main -----------------------------------------------
 
 spatial_sizes = [5, 9, 15, 21, 31, 47, 63, 81]
-POLL_INTERVAL = 15.  # seconds between checking status of tasks
-MAX_CONCURRENT = 1
+POLL_INTERVAL = 5.  # seconds between checking status of tasks
+MAX_CONCURRENT = 8
 
 scripts = []
 for s in spatial_sizes:

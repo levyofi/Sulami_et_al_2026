@@ -5,21 +5,31 @@ import os
 
 def launchTask(script):
   #    print "Launching: ", script
-  task = subprocess.Popen(sys.executable+ " " + script, shell=True, executable="/bin/bash")
+  task = subprocess.Popen("PYTHONUNBUFFERED=1 CUDA_VISIBLE_DEVICES=0 " + sys.executable + " " + script, shell=True, executable="/bin/bash")
   return task
 
 
 # ------------------------- main -----------------------------------------------
 
-spatial_sizes = [5, 9, 15, 21, 31, 47, 63, 81]
-bacth_sizes = {64}
+spatial_sizes = [5, 9]
+# Map each spatial size to a specific batch size to optimize GPU usage
+batch_sizes_map = {
+    5: 163840,
+    9: 81920,
+    15: 4096,
+    21: 2048,
+    31: 1024,
+    47: 1024,
+    63: 1024,
+    81: 1024
+}
 POLL_INTERVAL = 15.  # seconds between checking status of tasks
-MAX_CONCURRENT = 5
+MAX_CONCURRENT = 8
 
 scripts = []
 for s in spatial_sizes:
-  for b in bacth_sizes:
-    scripts.append(f'code/model_trainer.py --size={s} --batch_size={b}')
+  b = batch_sizes_map[s]
+  scripts.append(f'code/model_trainer.py --size={s} --batch_size={b}')
 
 # fire off up-to MAX_CONCURRENT subprocesses...
 tasks = list()

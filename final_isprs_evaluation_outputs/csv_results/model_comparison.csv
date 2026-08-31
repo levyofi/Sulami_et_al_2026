@@ -1,0 +1,25 @@
+Model,Epochs,Batch Size,Spatial Size,Best Val Loss,Best Epoch,End Time,Early Stopped
+pixel_resnet18_modified_conv1_unfrozen_grads_size_31_batches_32_100_epochs,100,32,31,1.79006,60,2026-08-31 00:36:45,No
+pixel_resnet18_modified_conv1_unfrozen_grads_size_31_batches_64_100_epochs,100,64,31,1.90202,78,2026-08-31 01:39:55,No
+pixel_resnet18_modified_conv1_unfrozen_grads_size_15_batches_256_100_epochs,100,256,15,1.61696,95,2026-08-31 01:42:27,No
+pixel_resnet18_modified_conv1_unfrozen_grads_size_15_batches_256_100_epochs,100,256,15,1.60949,59,2026-08-31 01:43:50,No
+pixel_resnet18_modified_conv1_unfrozen_grads_size_21_batches_128_100_epochs,100,128,21,1.65341,90,2026-08-31 01:58:57,No
+pixel_resnet18_modified_conv1_unfrozen_grads_size_21_batches_128_100_epochs,100,128,21,1.66141,63,2026-08-31 02:00:34,No
+pixel_resnet18_modified_conv1_unfrozen_grads_size_63_batches_64_100_epochs,100,64,63,2.92369,98,2026-08-31 02:34:08,No
+pixel_resnet18_modified_conv1_unfrozen_grads_size_47_batches_64_100_epochs,100,64,47,2.5008,82,2026-08-31 02:52:02,No
+pixel_resnet18_modified_conv1_unfrozen_grads_size_31_batches_32_100_epochs,100,32,31,1.83417,84,2026-08-31 03:18:32,No
+pixel_resnet18_modified_conv1_unfrozen_grads_size_9_batches_512_100_epochs,100,512,9,1.44743,35,2026-08-31 03:39:02,No
+pixel_resnet18_modified_conv1_unfrozen_grads_size_9_batches_512_100_epochs,100,512,9,1.58482,38,2026-08-31 03:39:29,No
+pixel_resnet18_modified_conv1_unfrozen_grads_size_81_batches_64_100_epochs,100,64,81,3.85237,95,2026-08-31 03:44:06,No
+pixel_resnet18_modified_conv1_unfrozen_grads_size_5_batches_1024_100_epochs,100,1024,5,1.59687,20,2026-08-31 04:34:18,No
+pixel_resnet18_modified_conv1_unfrozen_grads_size_5_batches_1024_100_epochs,100,1024,5,1.59952,31,2026-08-31 04:34:42,No
+pixel_resnet18_modified_conv1_unfrozen_grads_size_21_batches_32_100_epochs,100,32,21,1.49893,57,2026-08-31 04:44:03,No
+pixel_resnet18_modified_conv1_unfrozen_grads_size_15_batches_32_100_epochs,100,32,15,1.33444,58,2026-08-31 06:40:24,No
+pixel_resnet18_modified_conv1_unfrozen_grads_size_63_batches_1024_100_epochs,100,1024,63,2.01991,98,2026-08-31 17:58:45,No
+pixel_resnet18_modified_conv1_unfrozen_grads_size_47_batches_1024_100_epochs,100,1024,47,1.95878,85,2026-08-31 18:00:02,No
+pixel_resnet18_modified_conv1_unfrozen_grads_size_31_batches_1024_100_epochs,100,1024,31,1.75637,83,2026-08-31 18:00:25,No
+pixel_resnet18_modified_conv1_unfrozen_grads_size_81_batches_1024_100_epochs,100,1024,81,1.84944,53,2026-08-31 18:00:46,No
+pixel_resnet18_modified_conv1_unfrozen_grads_size_21_batches_2048_100_epochs,100,2048,21,1.61762,97,2026-08-31 18:03:32,No
+pixel_resnet18_modified_conv1_unfrozen_grads_size_15_batches_4096_100_epochs,100,4096,15,1.71574,87,2026-08-31 18:05:45,No
+pixel_resnet18_modified_conv1_unfrozen_grads_size_9_batches_81920_100_epochs,100,81920,9,2.06705,72,2026-08-31 18:32:01,No
+pixel_resnet18_modified_conv1_unfrozen_grads_size_5_batches_163840_100_epochs,100,163840,5,1.71865,91,2026-08-31 19:00:09,No

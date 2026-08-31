@@ -1,0 +1,29 @@
+Loading trainset...
+
+--- Processing Spatial Size 5x5 (Batch Size 1024) ---
+Evaluated 100 validation epochs in 98.0s
+
+--- Processing Spatial Size 9x9 (Batch Size 512) ---
+Evaluated 3 validation epochs in 3.2s
+
+--- Processing Spatial Size 15x15 (Batch Size 256) ---
+Evaluated 100 validation epochs in 104.3s
+OSError: [Errno 28] No space left on device
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/ofir/Dropbox/Antigravity/Sulami_et_al_ISPRS/Sulami_et_al_Ecology/generate_loss_plots.py", line 111, in <module>
+    df_combined.to_csv(f"plots/loss_history_size_{spatial_size}.csv", index=False)
+  File "/home/ofir/.local/share/mamba/envs/env_ants/lib/python3.11/site-packages/pandas/core/generic.py", line 3988, in to_csv
+    return DataFrameRenderer(formatter).to_csv(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ofir/.local/share/mamba/envs/env_ants/lib/python3.11/site-packages/pandas/io/formats/format.py", line 1025, in to_csv
+    csv_formatter.save()
+  File "/home/ofir/.local/share/mamba/envs/env_ants/lib/python3.11/site-packages/pandas/io/formats/csvs.py", line 251, in save
+    with get_handle(
+  File "/home/ofir/.local/share/mamba/envs/env_ants/lib/python3.11/site-packages/pandas/io/common.py", line 151, in __exit__
+    self.close()
+  File "/home/ofir/.local/share/mamba/envs/env_ants/lib/python3.11/site-packages/pandas/io/common.py", line 138, in close
+    handle.close()
+OSError: [Errno 28] No space left on device

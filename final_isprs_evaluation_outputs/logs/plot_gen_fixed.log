@@ -1,0 +1,27 @@
+Loading trainset...
+
+--- Processing Spatial Size 5x5 (Batch Size 1024) ---
+Evaluated all 100 epochs in 99.4s
+
+--- Processing Spatial Size 9x9 (Batch Size 512) ---
+Evaluated all 100 epochs in 199.1s
+
+--- Processing Spatial Size 15x15 (Batch Size 256) ---
+Evaluated all 100 epochs in 99.3s
+
+--- Processing Spatial Size 21x21 (Batch Size 128) ---
+Evaluated all 100 epochs in 102.9s
+
+--- Processing Spatial Size 31x31 (Batch Size 64) ---
+Evaluated all 100 epochs in 114.0s
+
+--- Processing Spatial Size 47x47 (Batch Size 64) ---
+Evaluated all 100 epochs in 111.4s
+
+--- Processing Spatial Size 63x63 (Batch Size 64) ---
+Evaluated all 100 epochs in 114.7s
+
+--- Processing Spatial Size 81x81 (Batch Size 64) ---
+Evaluated all 100 epochs in 113.6s
+
+--- Success! All 100-epoch loss plots generated successfully in 'plots/' directory ---
