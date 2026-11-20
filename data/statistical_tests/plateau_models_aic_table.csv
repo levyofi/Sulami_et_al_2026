@@ -1,0 +1,6 @@
+"Model","AIC","delta_AIC"
+"Quadratic-Plateau (Smooth transition with diminishing returns to plateau)",709.62,0
+"Linear-Plateau (Broken-stick segmented threshold)",714.26,4.64
+"Quadratic Polynomial (Standard parabola without plateau)",764.64,55.01
+"Linear Model (Continuous downward slope, no plateau)",824.9,115.27
+"Null Model (No spatial tile size effect)",871.2,161.58

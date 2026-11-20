@@ -1,0 +1,2 @@
+"Analysis","Model","Package","Simulation_Type","N","KS_p","Dispersion_ratio","Dispersion_p","Outlier_p"
+"1. Diurnal GAMM","M10: s(size, by = microhabitat * time_class) + microhabitat * time_class + s(flight, bs = 're') + s(size, submap_hab, bs = 'fs')","mgcv::bam","unconditional (re-drawn flight + submap_hab bs=fs)",873,0.8808,0.97,0.86,1

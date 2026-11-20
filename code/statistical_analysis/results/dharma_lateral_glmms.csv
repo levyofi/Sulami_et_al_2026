@@ -1,0 +1,3 @@
+"Analysis","Model","Package","Simulation_Type","N","KS_p","Dispersion_ratio","Dispersion_p","Outlier_p"
+"4. Physical Model Lateral Heat Exchange","Physical GLMM (offset = none)","glmmTMB","unconditional (default re.form = NULL)",136,0.4993,0.675,0.876,1
+"4. Physical Model Lateral Heat Exchange","Physical GLMM (offset = far_open)","glmmTMB","unconditional (default re.form = NULL)",136,0.4602,0.4,0.344,0.4196

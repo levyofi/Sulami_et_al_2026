@@ -1,0 +1,48 @@
+================================================================================
+QUADRATIC-PLATEAU MODEL SUMMARY (GLMM GAMMA WITH LOG-LINK)
+================================================================================
+
+ Family: Gamma  ( log )
+Formula:          MSE ~ qp_best + (1 | flight) + (1 | submap_id)
+Data: noon_balanced
+
+     AIC      BIC   logLik deviance df.resid 
+   707.6    725.1   -348.8    697.6      238 
+
+Random effects:
+
+Conditional model:
+ Groups    Name        Variance Std.Dev.
+ flight    (Intercept) 0.01259  0.1122  
+ submap_id (Intercept) 0.26796  0.5177  
+Number of obs: 243, groups:  flight, 6; submap_id, 27
+
+Dispersion estimate for Gamma family (sigma^2): 0.097 
+
+Conditional model:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)   1.9060     0.1275   14.96   <2e-16 ***
+qp_best      -0.1427     0.0098  -14.56   <2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Breakpoint X0 (pixels): 14.5 [95% Profile CI: 11.5 - 18.0 px]
+Breakpoint X0 (meters at 0.15m/px): 2.17 m [95% Profile CI: 1.72 - 2.70 m]
+Plateau Level: 2.39 °C^2 MSE (RMSE = 1.55 °C)
+
+================================================================================
+AIC MODEL SELECTION TABLE
+================================================================================
+
+                                                                           Model
+QP     Quadratic-Plateau (Smooth transition with diminishing returns to plateau)
+LP                             Linear-Plateau (Broken-stick segmented threshold)
+Quad                    Quadratic Polynomial (Standard parabola without plateau)
+Linear                      Linear Model (Continuous downward slope, no plateau)
+Null                                    Null Model (No spatial tile size effect)
+          AIC delta_AIC
+QP     709.62      0.00
+LP     714.26      4.64
+Quad   764.64     55.01
+Linear 824.90    115.27
+Null   871.20    161.58

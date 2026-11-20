@@ -1,0 +1,270 @@
+\documentclass[12pt]{article}
+
+\usepackage[noblocks]{authblk}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+
+\usepackage{lineno}
+\renewcommand{\linenumberfont}{\normalfont\bfseries\small}
+%\linenumbers
+\usepackage{fontspec}
+\PassOptionsToPackage{hyphens}{url}\usepackage{hyperref}
+
+\setmainfont{Georgia}
+\usepackage[utf8]{inputenc}
+\usepackage[letterpaper, margin=2cm]{geometry}
+\usepackage{soul}
+\renewcommand{\baselinestretch}{2}
+
+\usepackage{gensymb}
+\usepackage[export]{adjustbox}
+
+\date{}
+
+\usepackage{fancyhdr}
+\usepackage[shortlabels]{enumitem}
+
+\setcounter{secnumdepth}{4}
+
+\usepackage[compact]{titlesec}
+\titlespacing{\section}{0pt}{-1.0ex}{-1.0ex}
+\titlespacing{\subsection}{0pt}{1ex}{0ex}
+\titlespacing{\subsubsection}{0pt}{0.5ex}{0ex}
+
+\usepackage{natbib}
+\bibliographystyle{ecology}
+\usepackage{wrapfig}
+\usepackage{graphicx}
+\usepackage{pifont}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{titlesec}
+\usepackage[font=small,labelfont=bf]{caption}
+\graphicspath{ {./} }
+
+\makeatletter
+\renewcommand \thesection{S\@arabic\c@section}
+\renewcommand\thetable{S\@arabic\c@table}
+\renewcommand \thefigure{S\@arabic\c@figure}
+\renewcommand\theequation{S\@arabic\c@equation}
+\makeatother
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\title{Supplementary materials\newline A physical model of ground temperature with lateral heat exchange between neighbouring patches}
+
+%\author[1]{\normalsize Author list to be completed}
+%\affil[1]{\normalsize Tel Aviv University, Faculty of Life Sciences, School of Zoology}
+\author{}
+\maketitle
+
+\newpage
+
+%TC:ignore
+\section*{The Physical Model Without Lateral Heat Exchange}
+
+\noindent At each 15.6~cm pixel ($0.1556$~m grid spacing), the model estimates the ground surface (skin) temperature at the moment the drone acquired the image. The surface is an interface with no heat capacity, so it stores no energy: incoming and outgoing fluxes must balance instantaneously. Solar irradiance, atmospheric counter-radiation, and thermal emission from surrounding terrain and vegetation warm the surface. The surface loses heat by emitting longwave radiation, by warming the air through turbulent sensible heat flux, by evaporating water when moisture is available, and by conducting heat into the soil. At each pixel, we solve by Newton--Raphson iteration for the ground skin temperature ($T_g$) at which these gains and losses cancel:
+\begin{equation} \label{eq:balance}
+S - L - H - E - G = 0\textrm{,}
+\end{equation}
+\noindent where $S$ is absorbed shortwave radiation, $L$ is net longwave radiation, $H$ is sensible heat flux, $E$ is latent heat flux, and $G$ is soil heat flux, all in $\textrm{W m}^{-2}$. $S$ is positive toward the ground; $L$, $H$, and $E$ are positive away from it, and $G$ is positive into the soil. We describe each term in the order of Eq.~\ref{eq:balance}, followed by the soil initialisation.
+
+The equations follow the published model. Where the code used for this study departs from the published implementation, we state the change and its reason in the relevant subsection. None of these changes involves lateral transport, and all apply equally to the configurations with and without lateral exchange.
+
+\subsubsection*{Net Solar Radiation}
+
+\noindent The surface absorbs the fraction of incident sunlight that it does not reflect:
+\begin{equation} \label{eq:S}
+S = (1 - \alpha) \cdot \textrm{SWR}\textrm{,}
+\end{equation}
+\noindent where $\alpha$ is the surface shortwave albedo and $\textrm{SWR}$ ($\textrm{W m}^{-2}$) is the total incoming shortwave radiation at the pixel. We computed $\textrm{SWR}$ for every pixel from the drone-derived digital surface model (DSM) with the \textit{r.sun} module of GRASS GIS \citep{GRASS_GIS_software}, which resolves obstruction of the direct beam by relief, rocks, and shrubs. Shaded ground still receives diffuse skylight: 30--80~$\textrm{W m}^{-2}$ across our flights, compared with 200--1000~$\textrm{W m}^{-2}$ on sunlit ground. A separate binary shade raster delineates the microhabitats and reduces wind speed (see Sensible Heat), but it does not set the solar flux in Eq.~\ref{eq:S} to zero.
+
+\subsubsection*{Net Longwave Radiation}
+
+\noindent Net longwave flux ($L$) is the thermal emission of the ground minus the longwave radiation it absorbs from the sky and from surrounding terrain and obstacles:
+\begin{equation}
+L = L_{\textrm{ground}} - L_{\textrm{sky}} - L_{\textrm{obstacles}}\textrm{,}
+\end{equation}
+\begin{equation}
+L_{\textrm{ground}} = \sigma \epsilon_g T_g^4\textrm{,}
+\end{equation}
+\begin{equation}
+L_{\textrm{sky}} = \epsilon_g \, \textrm{SKYV} \left( \sigma \epsilon_{\textrm{sky}} T_{\textrm{ref}}^4 (1-\textrm{CLD}) + \sigma (T_{\textrm{ref}}-2)^4 \, \textrm{CLD} \right)\textrm{,}
+\end{equation}
+\begin{equation} \label{eq:Lobs}
+L_{\textrm{obstacles}} = \epsilon_g (1 - \textrm{SKYV}) \left( \sigma \epsilon_o T_o^4 + (1 - \epsilon_o) L_{\textrm{down}} \right)\textrm{,}
+\end{equation}
+\noindent where $\sigma = 5.67 \times 10^{-8}~\textrm{W m}^{-2}\textrm{ K}^{-4}$ is the Stefan--Boltzmann constant, $T_{\textrm{ref}}$ (K) is the reference air temperature from the meteorological input, and $T_o$ (K) is the effective temperature of the obstacles that block the sky. The skyview factor ($\textrm{SKYV} \in [0, 1]$) is the fraction of the sky hemisphere not blocked by relief or vegetation, and $\textrm{CLD} \in [0, 1]$ is cloud fraction. Both incoming streams are multiplied by the ground emissivity $\epsilon_g$ because, by Kirchhoff's law, absorptivity equals emissivity. The last term of Eq.~\ref{eq:Lobs} is the downward sky radiation ($L_{\textrm{down}}$) that obstacles reflect toward the pixel. Cloud bases radiate as blackbodies at $T_{\textrm{ref}} - 2~\textrm{K}$. We estimated cloud fraction from the ratio of measured station solar flux to the clear-sky value from \textit{r.sun}, and clear-sky emissivity as $\epsilon_{\textrm{sky}} = 1.72 (e_a / T_{\textrm{ref}})^{1/7}$ \citep{campbell_1998}, with atmospheric vapour pressure $e_a$ in kPa.
+
+Obstacles radiate at the canopy temperature $T_v$ recorded at the weather station ($T_o = T_v$). Over bare terrain (triangular greenness index $TGI < 0.01$ or vegetation height $H_{\textrm{veg}} < 1.0$~m), obstacles take the ground emissivity ($\epsilon_o = \epsilon_g$); over vegetated pixels they take the canopy emissivity ($\epsilon_o = \epsilon_v$). Setting obstacle emission over bare terrain to the mean open-ground temperature of the submap changed shade predictions by only a few tenths of a degree, so we did not adopt it; lateral exchange is thus limited to the single process described in the second section.
+
+\subsubsection*{Sensible Heat}
+
+\noindent Sensible heat flux ($H$) is the turbulent transfer of heat between the ground surface and the air above it:
+\begin{equation} \label{eq:H}
+H = c_{sh} (T_g - T_a) \textrm{,} \qquad c_{sh} = \frac{\rho C_p}{r_{ah}} = \rho C_p C_H u \textrm{,}
+\end{equation}
+\noindent where $T_a$ (K) is the temperature of the air with which the pixel exchanges heat, $\rho$ is air density ($\textrm{kg m}^{-3}$), $C_p = 1004.64~\textrm{J kg}^{-1}\textrm{ K}^{-1}$ is the specific heat of dry air, and $r_{ah} = (C_H u)^{-1}$ is the aerodynamic resistance ($\textrm{s m}^{-1}$), set by the local wind speed $u$ ($\textrm{m s}^{-1}$) and the dimensionless bulk transfer coefficient $C_H$ \citep{levy_2016b}.
+
+Without lateral exchange, every pixel exchanges heat with the same reference air temperature, $T_a = T_{\textrm{ref}}$ ($T_{AH}$ in the station data). The published code instead used the 2~m air temperature for bare pixels; we now couple all pixels to the same reference level.
+
+Local wind speed $u$ is the station wind $u_{\textrm{station}}$ reduced by drag and sheltering. Over vegetation, canopy drag attenuates it by $\exp(-0.4 \min(2, H_{\textrm{veg}}))$; in shaded pixels, sheltering in the lee of obstacles reduces it by a further $30\%$; and it never falls below $35\%$ of the station wind ($u \ge 0.35\,u_{\textrm{station}}$). The published code set wind to zero in shade, which removes sensible heat exchange altogether and is unrealistic beside a shrub or rock only 1--2~m across; the $30\%$ reduction and the $35\%$ floor replace it. Where vegetation is present ($TGI \ge 0.01$), roughness length scales with canopy height ($z_{0m} = \max(z_{0g}, 0.02 H_{\textrm{veg}})$) and wind speed is bounded by $\max(0.25\,u_{\textrm{station}}, 0.6\,u)$.
+
+We derived $C_H$ from Monin--Obukhov similarity theory for the surface layer \citep{brutsaert_1982, arya_1988}. The roughness length $z_0$ measures how strongly surface obstacles absorb momentum from the wind. We raised it from the $0.01$~m of smooth bare soil in the published model to $0.03$~m, which represents the gravel, stones, and dwarf shrubs of the Zeelim site, and used equal roughness lengths for momentum and heat ($z_{0h} = z_{0m}$). Atmospheric stability modulates $C_H$ strongly: when the ground is hotter than the air ($T_g > T_a$), buoyant plumes enhance mixing; when it is cooler ($T_g < T_a$), stable stratification damps it. Under neutral stability ($T_g = T_a$), exchange depends only on roughness:
+\begin{equation} \label{eq:neutral}
+C_{H,\textrm{neutral}} = \frac{\kappa^2}{\left[ \ln \left( \frac{z + z_0}{z_0} \right) \right]^2}\textrm{,}
+\end{equation}
+\noindent where $\kappa = 0.40$ is the von K\'arm\'an constant and $z = 2.0$~m is the reference height. This stability correction lies at the heart of the shadow problem: similarity theory treats a shaded patch as an isolated cold surface and therefore suppresses its heat exchange.
+
+\subsubsection*{Latent Heat Flux}
+
+\noindent Latent heat flux ($E$) is the heat removed by evaporation:
+\begin{equation}
+E = c_{ev} (e_s(T_g) RH_{\textrm{soil}} - e_a)\textrm{,} \qquad c_{ev} = \frac{\rho C_p}{\gamma (r_{aw} + r_s)}\textrm{,}
+\end{equation}
+\noindent where $e_s(T_g)$ is the saturation vapour pressure at ground temperature (Pa), $e_a$ is atmospheric vapour pressure (Pa), $\gamma$ is the psychrometric constant ($\textrm{Pa K}^{-1}$), $r_{aw} = r_{ah}$ is the aerodynamic resistance to water vapour, and $r_s$ is the soil surface resistance ($\textrm{s m}^{-1}$). The relative humidity in the surface soil pores ($RH_{\textrm{soil}}$) follows from the matric suction head $\psi = -\psi_{\textrm{sat}} (\theta_1 / \theta_{\textrm{sat}})^{-b}$ through the Kelvin relation \citep{niu_2011}. At our hyper-arid site, the topsoil stays desiccated throughout late summer ($\theta_1 < 0.01~\textrm{m}^3\textrm{ m}^{-3}$), surface resistance reaches $r_s = 10^6~\textrm{s m}^{-1}$, and latent heat flux is effectively zero. Evaporation cools the surface substantially only after spring rain.
+
+\subsubsection*{Heat Flux in Soil}
+
+\noindent Soil heat flux ($G$) conducts energy from the surface into the soil:
+\begin{equation} \label{eq:G}
+G = c_{gh} (T_g - T_{\textrm{soil},1})\textrm{,} \qquad c_{gh} = \frac{k}{\Delta z_1 / 2} = \frac{2k}{\Delta z_1}\textrm{,}
+\end{equation}
+\noindent where $T_{\textrm{soil},1}$ (K) is the temperature at the midpoint of the top soil layer, $k$ is thermal conductivity ($\textrm{W m}^{-1}\textrm{ K}^{-1}$), and $\Delta z_1 = 0.03$~m is the layer thickness. Heat therefore travels the half-layer distance $\Delta z_1 / 2 = 1.5$~cm between the surface and the layer midpoint. The published code used a fixed $10$~cm spacing ($c_{gh} = 2k/0.1$), which does not correspond to the model's 3~cm layers; using the true half-layer distance triples the thermal coupling between surface and soil. The soil column comprises 66 layers of $3$~cm each, reaching $1.98$~m depth. Thermal conductivity and volumetric heat capacity follow the Noah-MP parameterisations \citep{niu_2011} for sandy loam / loamy sand (soil type 4: quartz fraction $0.25$, porosity $\theta_{\textrm{sat}} = 0.476$, saturated suction $\psi_{\textrm{sat}} = 0.759$~m, Campbell exponent $b = 5.33$).
+
+\subsubsection*{Initial Soil Temperatures}
+
+\noindent Eq.~\ref{eq:G} shows that the skin temperature depends on the temperature of the soil directly beneath it, so the soil must start from a realistic profile. The published model prescribed a single daily profile from sparse meteorological observations. This profile underestimates afternoon temperatures in the shallow soil by $15\text{--}20$~K and so drains more than $100~\textrm{W m}^{-2}$ from the surface. We replaced it with a spin-up: for the 24 hours preceding each flight, we ran a single bare-soil column through the model's full equations at a $300$~s time step, forced by hourly ERA5-Land reanalysis \citep{ERA5} bias-adjusted to the on-site station (with reanalysis downward longwave radiation supplying the atmospheric irradiance). The spin-up requires no calibration, and one 24-hour pass suffices: a second pass shifts the flight-time surface temperature by $<0.05$~K and the topsoil by $<0.3$~K, and changes only deep layers ($>20$~cm) whose thermal memory exceeds a day.
+
+This spun-up profile initialises the soil column at every pixel across the map. To bring the ground surface and upper soil into mutual equilibrium under local shading, we couple them in two stages. First, we diagnose skin temperature ($T_g$) across the map while holding the soil column fixed. Next, we advance vertical heat conduction through two $300$~s time steps ($10$~minutes total), re-diagnosing $T_g$ after each step. Heat conduction is driven directly by the diagnosed surface flux $G$ and solved using a conservative tridiagonal algorithm. This formulation guarantees energy conservation, correcting an overwritten input coefficient and an omitted heat-storage term in the published Thomas solver (\texttt{ROSR12}).
+
+The 66-layer column resolves the thermal memory of the soil explicitly.
+
+\subsubsection*{One Pixel at a Time}
+
+\noindent In the model described so far, every pixel is solved in isolation. Terrain, solar irradiance, and skyview vary among pixels, but nothing in Eq.~\ref{eq:balance} lets neighbouring patches interact: a shaded pixel exchanges heat with the atmosphere as if it lay on an infinite shaded plain. This assumption suits broad, uniform landscapes but fails for a 1--2~m shadow surrounded by sunlit ground $10\degree$C hotter. The next section describes how we let neighbouring patches exchange heat.
+
+\section*{Lateral Heat Exchange Between Neighbouring Patches}
+
+\noindent Drone thermal imagery shows that shade cools the ground far less than 1D models predict. Across our test flights, shaded ground was only 1--3\degree C cooler than open ground, whereas the 1D model predicted differences of 5--12\degree C (Fig.~\ref{fig:schematic}a). The thermal maps also show a spatial signature that isolated columns cannot reproduce: within a midday shadow, ground beside the sunlit margin is about 2\degree C warmer than ground deep inside the shadow. Both observations indicate that a small shaded patch is not thermally isolated: the air passing over it, and the turbulence that stirs that air, arrive already warmed by the surrounding sunlit ground.
+
+We therefore added a single lateral process: the wind carries air that has just crossed hot sunlit ground into the adjacent shade, where it arrives still warm and still turbulent. The process acts on the two factors of the sensible heat term (Eq.~\ref{eq:H}):
+\begin{enumerate}[nosep]
+    \item the warmth carried in sets the temperature of the air with which the ground exchanges heat (an advected near-surface air layer);
+    \item the turbulence carried in keeps the exchange coefficient from collapsing over the shade (a neutral-stability floor).
+\end{enumerate}
+Figure~\ref{fig:schematic} sketches the process and its two terms, which we describe in turn. Because both terms are aspects of the same advected air, we always switch them on together.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{schematic_lateral_vs_no_lateral.pdf}
+\caption{Lateral heat exchange in the ground-temperature model. (a) Without lateral exchange, every patch of ground exchanges heat with the same weather-station air: hot sunlit sand stirs the air above it (eddies) while the cold shaded sand calms it, so the shade is cut off from the warm air. (b) With lateral exchange, the wind (arrow, blowing from the open sand toward the bush) carries air that has just crossed hot sand into the shade. That air arrives still warm (\ding{172}) and still stirred (\ding{173}), so the shaded sand is warmed, most near its open edge. The coloured band is the temperature of the thin air layer along the wind, from warm (orange) over the sand to cool (blue) deep in the shade; the red arrows are the sensible heat between ground and air (down = into the ground, up = out of it, thicker = more). (c) Term \ding{172}: without lateral exchange the air temperature is the weather-station value everywhere; with it, the model follows the air layer as the wind carries it (Eq.~\ref{eq:advect}), so air entering the shade is still warm for about a metre and air leaving it is still cool for about a metre, warming the shade near its upwind edge and slightly cooling the sand just downwind of the bush. (d) Term \ding{173}: without lateral exchange the mixing over the cold shade collapses (dotted eddies); with it, the mixing is weaker than over hot sand but never falls below the level that the wind alone maintains (Eq.~\ref{eq:floor}, small eddies), so more warm air reaches the shaded sand. Both terms enter the sensible heat term (Eq.~\ref{eq:H}); sunlit sand far from any shade is unchanged.}
+\label{fig:schematic}
+\end{figure}
+
+\subsubsection*{Advected Near-Surface Air Layer}
+
+\noindent The first term sets the temperature of the air. In the 1D model, every pixel exchanges sensible heat with the same reference air temperature recorded at the weather station ($T_{\textrm{ref}}$, at 2~m height; Eq.~\ref{eq:H}). However, air blowing into a shadow has just crossed hot sunlit ground and arrives substantially warmer than $T_{\textrm{ref}}$, especially near the upwind edge.
+
+To represent this, we track the temperature $T_{\textrm{air}}$ (K) of a thin near-surface air layer as the wind carries it across the terrain. Turbulent heat exchange with the surface drives the layer temperature toward the local skin temperature $T_g$, while vertical mixing with the undisturbed background air above relaxes it back toward $T_{\textrm{ref}}$. Along the wind direction, with distance $s$, this balance reads:
+\begin{equation} \label{eq:advect}
+u \frac{d T_{\textrm{air}}}{d s} = \frac{T_g - T_{\textrm{air}}}{\tau_g} - \frac{T_{\textrm{air}} - T_{\textrm{ref}}}{\tau_e}\textrm{,}
+\end{equation}
+\noindent where $u$ is wind speed and $\tau_g$ and $\tau_e$ (s) are the relaxation time scales toward the ground and the background air. Multiplying these time scales by wind speed converts them into relaxation lengths ($L_g = u \tau_g$ and $L_e = u \tau_e$), which define the characteristic horizontal distances over which the moving air adjusts toward the temperature of the ground beneath it ($L_g$) and the undisturbed air above ($L_e$). We set $L_g = 1.0$~m and $L_e = 2.5$~m at $u = 2~\textrm{m s}^{-1}$ (Table~\ref{table:lateralparam}) and scaled both by $f = \textrm{clamp}(u / 2.0, 0.5, 2.0)$, so that they shorten in light winds and lengthen in strong winds.
+
+Over uniform ground, Eq.~\ref{eq:advect} reaches a steady state:
+\begin{equation} \label{eq:local}
+T_{\textrm{air,uniform}} = \frac{L_e T_g + L_g T_{\textrm{ref}}}{L_g + L_e}\textrm{,}
+\end{equation}
+\noindent a weighted average dominated by the ground temperature because $L_g < L_e$. Across an abrupt step in ground temperature, such as a shadow margin, the layer approaches this steady state over a relaxation distance $L_g L_e / (L_g + L_e) \approx 0.7$~m at $2~\textrm{m s}^{-1}$ ($0.4\text{--}1.4$~m across our flights). This distance determines how far the wind carries heat from sunlit ground into a shadow before the air cools. As this warm air crosses the boundary, it transfers sensible heat to the shaded ground, creating the warm margins observed along shadow edges \citep{mott_2013, essery_2006}.
+
+We solved Eq.~\ref{eq:advect} using an implicit upwind finite-difference scheme along the wind direction:
+\begin{equation} \label{eq:march}
+T_{\textrm{air}}(s + \Delta s) = \frac{T_{\textrm{air}}(s) + a \, T_g + b \, T_{\textrm{ref}}}{1 + a + b}\textrm{,} \qquad a = \frac{\Delta s}{L_g}\textrm{,} \quad b = \frac{\Delta s}{L_e}\textrm{,}
+\end{equation}
+\noindent where $\Delta s$ is the pixel step along the wind. The spatial integration begins at the upwind domain boundary using Eq.~\ref{eq:local}. When the wind is oblique to the grid, the upwind point falls between grid positions, and we interpolate linearly between the two adjacent upwind cells. Wind direction is the 10-min vector average recorded by the weather station at flight time (the latest record at or before the flight; Table~\ref{table:winddir}), the same record that supplies the wind speed.
+
+We couple the advected air to the surface energy balance through its departure from the local steady state:
+\begin{equation} \label{eq:anomaly}
+T_a = T_{\textrm{ref}} + \phi \left( T_{\textrm{air}} - T_{\textrm{air,uniform}} \right)\textrm{.}
+\end{equation}
+\noindent This $T_a$ enters the sensible heat term (Eq.~\ref{eq:H}); longwave fluxes still use $T_{\textrm{ref}}$. Because the temperature anomaly ($T_{\textrm{air}} - T_{\textrm{air,uniform}}$) equals zero over uniform terrain, this lateral correction leaves predictions across open ground unchanged and acts only across thermal boundaries. The scaling factor $\phi = 3.0$ accounts for the vertical height of the advected layer: because isolated shadows are only 1--2~m across, the advected thermal boundary layer is shallow and confined to the roughness sublayer within $\sim 10\text{--}15$~cm of the surface. In a logarithmic surface layer ($z_0 = 0.03$~m), aerodynamic resistance to this shallow height is roughly one third of the resistance to the 2~m reference height ($\ln(2.0/0.03) / \ln(0.12/0.03) \approx 4.2 / 1.4 \approx 3$). Scaling the near-surface temperature departure by $\phi = 3.0$ therefore ensures that the 2~m bulk sensible heat formulation (Eq.~\ref{eq:H}) transfers the correct heat flux to the ground, consistent with our calibration against observed shadow-edge transects (Table~\ref{table:lateralparam}).
+
+During the two $300$~s time steps, the air anomaly and ground skin temperature ($T_g$) are brought to mutual consistency through a 20-pass iterative coupling. At the start of each step, the upwind advection scheme (Eq.~\ref{eq:march}) sweeps across the terrain along the wind direction to compute the initial near-surface air temperature $T_a$ (Eq.~\ref{eq:anomaly}) from the current $T_g$ map. In each subsequent iteration:
+(1) ground skin temperature $T_g$ is re-diagnosed at each pixel by solving the surface energy balance (Eq.~\ref{eq:balance}) using the calculated air temperature $T_a$ in the sensible heat flux (with the subsurface soil column held fixed);
+(2) the upwind advection scheme (Eq.~\ref{eq:march}) sweeps across this updated $T_g$ map to compute the new advected air temperature anomaly; and
+(3) the effective air temperature $T_a$ is updated using an under-relaxation factor of $0.25$ (applying 25\% of the newly computed anomaly change and 75\% of the previous value, bounded to $\pm 20$~K) to prevent numerical oscillations across sharp shadow margins.
+This damped iteration converges smoothly to a stable equilibrium.
+
+\subsubsection*{Turbulent Exchange Near a Shadow}
+
+\noindent The second term sets the rate of exchange with that air. Monin--Obukhov similarity theory assumes a horizontally homogeneous surface and suppresses heat exchange when the ground is cooler than the air, because stable stratification resists vertical mixing. This assumption holds over extensive cold surfaces such as lakes or snowfields, but fails for a 1--2~m shadow. Air entering a narrow shadow has been intensely mixed by convection over the surrounding sunlit ground, and this turbulence does not decay over the 1--2 seconds required to traverse the shadow. However, an uncoupled 1D model evaluates stability based solely on the local surface temperature, artificially suppressing turbulent heat exchange to approximately one third of the open-ground rate.
+
+We prevented this unphysical suppression by imposing a neutral-stability floor on the bulk transfer coefficient $C_H$ (Eq.~\ref{eq:neutral}):
+\begin{equation} \label{eq:floor}
+C_H = \max \left( C_{H,\textrm{stability}}, \; C_{H,\textrm{neutral}} \right)\textrm{,}
+\end{equation}
+\noindent where $C_{H,\textrm{stability}}$ is the Monin--Obukhov value. Equation~\ref{eq:floor} reflects the condition that turbulent mixing over a small shaded patch is maintained by turbulent kinetic energy advected from the surrounding landscape. Across heterogeneous surfaces, advection of turbulence from surrounding heated or rough terrain prevents boundary-layer decoupling, maintaining near-neutral atmospheric exchange over isolated cool patches \citep{helgason_2012}. Setting $C_H$ to its neutral value restores this background turbulent mixing over shaded ground.
+
+These two lateral mechanisms are closely coupled: without the turbulent floor (Eq.~\ref{eq:floor}), stable stratification decouples the surface layer and prevents the warm advected air from transferring heat downward; without the advected air layer (Eq.~\ref{eq:anomaly}), enhanced mixing merely couples the shaded ground more tightly to the cooler background air ($T_{\textrm{ref}}$) \citep{mott_2013}.
+
+\subsubsection*{Effect on the Predictions}
+
+\noindent Lateral exchange reduces the error over shaded ground while leaving open ground almost unchanged. Across the held-out 50~m test blocks of all 10 flights ($36$ open and $32$ shaded submaps, $N = 3{,}109{,}545$ pixels), switching it on reduces the shaded-ground mean absolute error (MAE) from $1.98$ to $1.47\degree$C and the mean error (ME) from $-1.54$ to $-0.21\degree$C (Table~\ref{tab:comparison_summary}). After we remove from each submap the calibration offset estimated over open ground ($>2$~m from shade), shaded MAE falls from $2.65$ to $1.53\degree$C and improves in 31 of the 32 shaded submaps, whereas open-ground MAE changes by only $0.03\degree$C ($0.73$ to $0.76\degree$C).
+
+Lateral exchange also reproduces the spatial profile across shadow margins. In composite transects, blurred with the 2.5-pixel point-spread function of the thermal camera, the lateral model matches the observed profile within $0.5\degree$C from $0.25$~m inside the shadow to $0.4$~m outside it. Without lateral exchange, the model is $0.3\text{--}0.6\degree$C too cold inside the shadow and too warm outside it.
+
+\newpage
+
+\begin{table}[h]
+\centering
+\begingroup\small\renewcommand{\baselinestretch}{1.0}\selectfont
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{ |p{2.6cm}||p{2.4cm}|p{8.5cm}| }
+ \hline
+ Symbol & Value & Description \\
+ \hline
+ $z_0$ & 0.03 m & Roughness length of the ground surface, raised from the 0.01 m of smooth bare soil to a value representative of gravel, stones and sparse shrubs. Common to both configurations \\
+ \hline
+ $L_g$ & 1.0 m & Distance the near-surface air must travel before it responds to the temperature of the ground beneath it, at a wind speed of 2 m s$^{-1}$ \\
+ \hline
+ $L_e$ & 2.5 m & Distance over which the near-surface air is pulled back towards the undisturbed air above, at a wind speed of 2 m s$^{-1}$ \\
+ \hline
+ $\frac{L_g L_e}{L_g + L_e}$ & 0.7 m & Resulting distance over which the air carries the warmth of sunlit ground into a shadow, at a wind speed of 2 m s$^{-1}$ (0.4--1.4 m over our flights) \\
+ \hline
+ $\phi$ & 3 & Ratio between the influence on the surface of the thin near-surface air layer and that of the air at the 2 m reference height \\
+ \hline
+ \end{tabular}
+\endgroup
+\caption{Parameters of the lateral process (its two terms), together with the roughness length of the surface. All other model parameters are unchanged from the model without lateral heat exchange. The results reported above were produced with the soil spin-up initialisation, $z_0 = 0.03$ m, the neutral-exchange condition of Eq.~\ref{eq:floor}, and the advected air layer of Eq.~\ref{eq:anomaly} with $\phi = 3$.}
+\label{table:lateralparam}
+\end{table}
+
+\begin{table}[h]
+\centering
+\adjustbox{max width=\textwidth}{%
+\begin{tabular}{ |l|l||cc|cc| }
+ \hline
+ \textbf{Protocol} & \textbf{Microhabitat} & \multicolumn{2}{c|}{\textbf{Physical, no lat.}} & \multicolumn{2}{c|}{\textbf{Physical, with lat.}} \\
+ & & MAE & Med.~MSE & MAE & Med.~MSE \\
+ \hline
+ Absolute & Open & 1.59 & 2.05 & 1.64 & 2.55 \\
+ Absolute & Shade & 1.98 & 4.45 & \textbf{1.47} & \textbf{2.01} \\
+ \hline
+ Far-open offset & Open & 0.73 & 0.79 & 0.76 & 0.69 \\
+ removed & Shade & 2.65 & 8.47 & \textbf{1.53} & \textbf{2.28} \\
+ \hline
+\end{tabular}%
+}
+\caption{Test-block evaluation summary across all 10 flights (36 submaps with open test blocks, 32 submaps with shaded test blocks; $N = 3{,}109{,}545$ pixels). Performance is shown for absolute predictions and after subtracting the far-open calibration offset ($> 2$~m from shade). All errors in \degree C (MSE in \degree C$^2$).}
+\label{tab:comparison_summary}
+\end{table}
+
+\clearpage
+
+\bibliography{references}
+
+\end{document}

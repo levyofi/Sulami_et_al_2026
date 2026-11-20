@@ -1,0 +1,4 @@
+"Analysis","Model","Package","Simulation_Type","N","KS_p","Dispersion_ratio","Dispersion_p","Outlier_p"
+"2. Midday Shade Plateau","2a. Plateau Factor GLMM (factor_size)","glmmTMB","unconditional (default re.form = NULL)",243,0.9935,0.929,0.928,0.0745
+"2. Midday Shade Plateau","2b. Quadratic-Plateau GLMM (m_qp)","glmmTMB","unconditional (default re.form = NULL)",243,0.9749,0.992,0.776,0.2532
+"2. Midday Shade Plateau","2c. Linear-Plateau GLMM (m_lp)","glmmTMB","unconditional (default re.form = NULL)",243,0.9963,0.953,0.832,0.2532

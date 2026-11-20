@@ -1,0 +1,121 @@
+daypart,series,dist,anomaly,n
+Midday (11-16h),Observed (drone IR),-0.75,-4.1461878801752645,76040
+Midday (11-16h),"Physical, no lateral",-0.75,-3.473492801302298,76040
+Midday (11-16h),"Physical, with lateral",-0.75,-2.9849441263435,76040
+Midday (11-16h),microclimf,-0.75,-4.5605921890586245,76040
+Midday (11-16h),Observed (drone IR),-0.41000000000000003,-3.2792222697666995,56147
+Midday (11-16h),"Physical, no lateral",-0.41000000000000003,-3.3039521838072834,56147
+Midday (11-16h),"Physical, with lateral",-0.41000000000000003,-2.758522257373811,56147
+Midday (11-16h),microclimf,-0.41000000000000003,-3.550319788707051,56147
+Midday (11-16h),Observed (drone IR),-0.24,-2.623164103639175,61581
+Midday (11-16h),"Physical, no lateral",-0.24,-2.949326709081497,61581
+Midday (11-16h),"Physical, with lateral",-0.24,-2.4133646955282684,61581
+Midday (11-16h),microclimf,-0.24,-2.7486256421419046,61581
+Midday (11-16h),Observed (drone IR),-0.08,-2.026313945123271,99521
+Midday (11-16h),"Physical, no lateral",-0.08,-2.445276879769675,99521
+Midday (11-16h),"Physical, with lateral",-0.08,-1.9903578717714394,99521
+Midday (11-16h),microclimf,-0.08,-1.8129067538037096,99521
+Midday (11-16h),Observed (drone IR),0.08,-1.7510591695606512,119744
+Midday (11-16h),"Physical, no lateral",0.08,-2.0257534193324247,119744
+Midday (11-16h),"Physical, with lateral",0.08,-1.6790537307921727,119744
+Midday (11-16h),microclimf,0.08,-1.212884172257536,119744
+Midday (11-16h),Observed (drone IR),0.24,-1.5801668127216444,131096
+Midday (11-16h),"Physical, no lateral",0.24,-1.6009944416595618,131096
+Midday (11-16h),"Physical, with lateral",0.24,-1.378415452997553,131096
+Midday (11-16h),microclimf,0.24,-0.7455294649729197,131096
+Midday (11-16h),Observed (drone IR),0.41000000000000003,-1.3738598247568652,221737
+Midday (11-16h),"Physical, no lateral",0.41000000000000003,-1.1235137957317376,221737
+Midday (11-16h),"Physical, with lateral",0.41000000000000003,-1.038955024037788,221737
+Midday (11-16h),microclimf,0.41000000000000003,-0.2831196817747331,221737
+Midday (11-16h),Observed (drone IR),0.75,-1.0377037267955285,625526
+Midday (11-16h),"Physical, no lateral",0.75,-0.49170105599283687,625526
+Midday (11-16h),"Physical, with lateral",0.75,-0.5697125921723994,625526
+Midday (11-16h),microclimf,0.75,0.19361589129448492,625526
+Midday (11-16h),Observed (drone IR),1.5,-0.4519097305080413,1407534
+Midday (11-16h),"Physical, no lateral",1.5,-0.17288683895720508,1407534
+Midday (11-16h),"Physical, with lateral",1.5,-0.2561065290606518,1407534
+Midday (11-16h),microclimf,1.5,0.2253435225759363,1407534
+Morning (06-08h),Observed (drone IR),-1.5,-1.4784479693940007,233461
+Morning (06-08h),"Physical, no lateral",-1.5,-2.6330823770392553,233461
+Morning (06-08h),"Physical, with lateral",-1.5,-1.8699291206772621,233461
+Morning (06-08h),microclimf,-1.5,-10.193690870565204,233461
+Morning (06-08h),Observed (drone IR),-0.75,-1.1823740298226448,191679
+Morning (06-08h),"Physical, no lateral",-0.75,-2.6351610895010618,191679
+Morning (06-08h),"Physical, with lateral",-0.75,-1.8220943173172888,191679
+Morning (06-08h),microclimf,-0.75,-10.464158755260126,191679
+Morning (06-08h),Observed (drone IR),-0.41000000000000003,-0.9540172823251512,119500
+Morning (06-08h),"Physical, no lateral",-0.41000000000000003,-2.4526939653614717,119500
+Morning (06-08h),"Physical, with lateral",-0.41000000000000003,-1.676904821117205,119500
+Morning (06-08h),microclimf,-0.41000000000000003,-9.905073931717046,119500
+Morning (06-08h),Observed (drone IR),-0.24,-0.7431065103711971,117051
+Morning (06-08h),"Physical, no lateral",-0.24,-2.157455644679992,117051
+Morning (06-08h),"Physical, with lateral",-0.24,-1.4758073811028658,117051
+Morning (06-08h),microclimf,-0.24,-8.646333212202737,117051
+Morning (06-08h),Observed (drone IR),-0.08,-0.6803707044928881,166869
+Morning (06-08h),"Physical, no lateral",-0.08,-1.7560520105263622,166869
+Morning (06-08h),"Physical, with lateral",-0.08,-1.2299621356998125,166869
+Morning (06-08h),microclimf,-0.08,-7.36871593259014,166869
+Morning (06-08h),Observed (drone IR),0.08,-0.6461523364825491,191010
+Morning (06-08h),"Physical, no lateral",0.08,-1.4217345654799176,191010
+Morning (06-08h),"Physical, with lateral",0.08,-1.0350062773252857,191010
+Morning (06-08h),microclimf,0.08,-6.249616990925413,191010
+Morning (06-08h),Observed (drone IR),0.24,-0.5734013868036048,199315
+Morning (06-08h),"Physical, no lateral",0.24,-1.0728175680212875,199315
+Morning (06-08h),"Physical, with lateral",0.24,-0.829314527717218,199315
+Morning (06-08h),microclimf,0.24,-4.944114896329435,199315
+Morning (06-08h),Observed (drone IR),0.41000000000000003,-0.4901168945300044,310825
+Morning (06-08h),"Physical, no lateral",0.41000000000000003,-0.6793613806502243,310825
+Morning (06-08h),"Physical, with lateral",0.41000000000000003,-0.584137291803423,310825
+Morning (06-08h),microclimf,0.41000000000000003,-3.419881999319758,310825
+Morning (06-08h),Observed (drone IR),0.75,-0.3254164149500718,783204
+Morning (06-08h),"Physical, no lateral",0.75,-0.20829217138655706,783204
+Morning (06-08h),"Physical, with lateral",0.75,-0.26950354297486323,783204
+Morning (06-08h),microclimf,0.75,-1.2408568914539493,783204
+Morning (06-08h),Observed (drone IR),1.5,-0.10860547576461442,1510620
+Morning (06-08h),"Physical, no lateral",1.5,-0.019793086539677193,1510620
+Morning (06-08h),"Physical, with lateral",1.5,-0.07055105799892931,1510620
+Morning (06-08h),microclimf,1.5,-0.16159595422143427,1510620
+Midday (11-16h),Observed (drone IR),-1.5,-5.21354867072953,74021
+Midday (11-16h),"Physical, no lateral",-1.5,-3.3810720874545894,74021
+Midday (11-16h),"Physical, with lateral",-1.5,-3.027564175523193,74021
+Midday (11-16h),microclimf,-1.5,-5.694517831582193,74021
+Evening (17-18h),Observed (drone IR),-1.5,-0.1306420215256673,241573
+Evening (17-18h),"Physical, no lateral",-1.5,-1.8735842427067042,241573
+Evening (17-18h),"Physical, with lateral",-1.5,-1.1491033676972477,241573
+Evening (17-18h),microclimf,-1.5,-0.28357959834787133,241573
+Evening (17-18h),Observed (drone IR),-0.75,-0.11155874062808759,317263
+Evening (17-18h),"Physical, no lateral",-0.75,-1.8453637040625386,317263
+Evening (17-18h),"Physical, with lateral",-0.75,-1.0809754499298967,317263
+Evening (17-18h),microclimf,-0.75,-0.33695752868564716,317263
+Evening (17-18h),Observed (drone IR),-0.41000000000000003,-0.10360052671435951,268723
+Evening (17-18h),"Physical, no lateral",-0.41000000000000003,-1.6745863767586842,268723
+Evening (17-18h),"Physical, with lateral",-0.41000000000000003,-0.9734436480596365,268723
+Evening (17-18h),microclimf,-0.41000000000000003,-0.36872587368443754,268723
+Evening (17-18h),Observed (drone IR),-0.24,-0.11169888499494897,277192
+Evening (17-18h),"Physical, no lateral",-0.24,-1.4599653128314145,277192
+Evening (17-18h),"Physical, with lateral",-0.24,-0.8709348808747046,277192
+Evening (17-18h),microclimf,-0.24,-0.36166342828036746,277192
+Evening (17-18h),Observed (drone IR),-0.08,-0.11576790178058437,406241
+Evening (17-18h),"Physical, no lateral",-0.08,-1.2247099505685743,406241
+Evening (17-18h),"Physical, with lateral",-0.08,-0.766043534796087,406241
+Evening (17-18h),microclimf,-0.08,-0.332333671720572,406241
+Evening (17-18h),Observed (drone IR),0.08,-0.10849490613874734,463524
+Evening (17-18h),"Physical, no lateral",0.08,-1.0399722567433223,463524
+Evening (17-18h),"Physical, with lateral",0.08,-0.6872871633229269,463524
+Evening (17-18h),microclimf,0.08,-0.3020634424691774,463524
+Evening (17-18h),Observed (drone IR),0.24,-0.10316075379615297,483572
+Evening (17-18h),"Physical, no lateral",0.24,-0.8539366678350612,483572
+Evening (17-18h),"Physical, with lateral",0.24,-0.6050558568544476,483572
+Evening (17-18h),microclimf,0.24,-0.2773715662339814,483572
+Evening (17-18h),Observed (drone IR),0.41000000000000003,-0.1083577358583696,725256
+Evening (17-18h),"Physical, no lateral",0.41000000000000003,-0.64562209558629,725256
+Evening (17-18h),"Physical, with lateral",0.41000000000000003,-0.5063620942644131,725256
+Evening (17-18h),microclimf,0.41000000000000003,-0.24700055706532212,725256
+Evening (17-18h),Observed (drone IR),0.75,-0.12031489943321272,1396078
+Evening (17-18h),"Physical, no lateral",0.75,-0.38859780419240897,1396078
+Evening (17-18h),"Physical, with lateral",0.75,-0.36885864799738555,1396078
+Evening (17-18h),microclimf,0.75,-0.17940654995508934,1396078
+Evening (17-18h),Observed (drone IR),1.5,-0.12508954936726918,1530821
+Evening (17-18h),"Physical, no lateral",1.5,-0.2309899657536119,1530821
+Evening (17-18h),"Physical, with lateral",1.5,-0.23775722337849317,1530821
+Evening (17-18h),microclimf,1.5,-0.12088672830510457,1530821

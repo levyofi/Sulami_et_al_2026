@@ -1,0 +1,5 @@
+"offset","microhabitat","n","mean_MSE_on","mean_MSE_off","median_ratio","n_improved","wilcoxon_p","sign_p"
+"far_open","open",36,0.886,1.053,0.804,35,2.26e-07,1.08e-09
+"far_open","shade",32,2.678,8.808,0.292,31,9.18e-07,1.54e-08
+"none","open",36,3.982,4.013,0.998,19,0.475,0.868
+"none","shade",32,3.364,6.329,0.532,20,0.0199,0.215

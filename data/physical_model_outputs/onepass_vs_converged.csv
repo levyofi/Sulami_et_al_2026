@@ -1,0 +1,19 @@
+model,offset,microhabitat,submaps,MAE_1pass,MAE_conv,medMSE_1pass,medMSE_conv,ME_1pass,ME_conv,n_MAE_better,n_MAE_worse
+"Physical, no lateral",far_open,all,36,0.788,0.788,0.989,0.989,-0.105,-0.105,0,0
+"Physical, no lateral",far_open,open,36,0.729,0.729,0.789,0.789,-0.025,-0.025,0,0
+"Physical, no lateral",far_open,shade,32,2.651,2.651,8.474,8.474,-2.612,-2.612,0,0
+"Physical, no lateral",none,all,36,1.572,1.572,2.071,2.071,1.096,1.096,0,0
+"Physical, no lateral",none,open,36,1.588,1.588,2.047,2.047,1.176,1.176,0,0
+"Physical, no lateral",none,shade,32,1.979,1.979,4.447,4.447,-1.537,-1.537,0,0
+"Physical, with lateral",far_open,all,36,0.779,0.691,0.756,0.565,-0.07,-0.071,36,0
+"Physical, with lateral",far_open,open,36,0.757,0.669,0.692,0.54,-0.032,-0.035,36,0
+"Physical, with lateral",far_open,shade,32,1.532,1.426,2.284,1.765,-1.386,-1.26,20,12
+"Physical, with lateral",none,all,36,1.622,1.592,2.289,2.172,1.221,1.23,34,2
+"Physical, with lateral",none,open,36,1.639,1.607,2.555,2.24,1.26,1.267,36,0
+"Physical, with lateral",none,shade,32,1.467,1.584,2.006,2.001,-0.206,-0.072,10,22
+microclimf,far_open,all,36,1.478,1.478,4.398,4.398,-0.015,-0.015,0,0
+microclimf,far_open,open,36,1.43,1.43,4.399,4.399,0.05,0.05,0,0
+microclimf,far_open,shade,32,4.66,4.66,6.66,6.66,-3.712,-3.712,0,0
+microclimf,none,all,36,6.509,6.509,27.516,27.516,5.346,5.346,0,0
+microclimf,none,open,36,6.539,6.539,27.693,27.693,5.412,5.412,0,0
+microclimf,none,shade,32,2.965,2.965,9.53,9.53,1.857,1.857,0,0

@@ -1,0 +1,8 @@
+"condition","AIC_m1","AIC_m2","Delta_AIC","Chosen_Model"
+"height",3934.43,3939.76,-5.33,"m1 (common)"
+"shade",3911.24,3913.48,-2.23,"m1 (common)"
+"real_solar",4216.53,4218.62,-2.08,"m1 (common)"
+"skyview",4083,4083.16,-0.16,"m1 (common)"
+"TGI",3773.74,3777.02,-3.28,"m1 (common)"
+"no_film",4285.71,4285.47,0.25,"m1 (common)"
+"meteo_zero",4303.38,4302.9,0.48,"m1 (common)"

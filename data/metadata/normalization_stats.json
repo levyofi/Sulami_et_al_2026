@@ -1,0 +1,62 @@
+{
+    "total_training_pixels": 27747893,
+    "channels": [
+        "height",
+        "shade",
+        "real_solar",
+        "skyview",
+        "TGI"
+    ],
+    "met_features": [
+        "wind_speed",
+        "wind_dir",
+        "air_temp",
+        "rh",
+        "dewpoint",
+        "pressure",
+        "radiation",
+        "ground_temp"
+    ],
+    "maps_mean": [
+        0.6931319057691758,
+        0.104918128378252,
+        445.8098374177862,
+        0.8804271236862736,
+        0.01114542969657332
+    ],
+    "maps_std": [
+        2.388457921987691,
+        0.3064478988602412,
+        260.5957430360195,
+        0.10440430616508936,
+        0.021323416767241216
+    ],
+    "met_mean": [
+        1.5665652311366538,
+        71.81739131264065,
+        29.25043470963188,
+        36.161304556805156,
+        12.217826013979705,
+        1044.027391516644,
+        455.81521573274034,
+        34.57608703944994
+    ],
+    "met_std": [
+        0.692502462493963,
+        50.72061356480637,
+        6.949970474565007,
+        9.793561029340818,
+        3.522458327607751,
+        6.563271313286759,
+        238.7730411133186,
+        8.030004289417622
+    ],
+    "manifest_used": "data/metadata/spatial_split_manifest.json",
+    "manifest_hash": "eefd880f312f7847b1b627b77bef0494dc4494f6d32e3e7e35753735f291b501",
+    "geometry": {
+        "block_size_m": 50.0,
+        "buffer_sep_m": 0.5,
+        "max_patch_size": 81
+    },
+    "description": "Strictly fitted on 216 training blocks with dynamic resolution clearance."
+}

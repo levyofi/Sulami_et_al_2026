@@ -1,0 +1,13 @@
+offset,microhabitat,model,submaps,pixels,ME,MAE,median_MSE,mean_MSE
+far_open,all,"Physical, no lateral",36,3109545,-0.105,0.788,0.989,1.23
+far_open,all,"Physical, with lateral",36,3109545,-0.074,0.692,0.599,0.939
+far_open,open,"Physical, no lateral",36,2993799,-0.025,0.729,0.789,1.053
+far_open,open,"Physical, with lateral",36,2993799,-0.038,0.669,0.559,0.886
+far_open,shade,"Physical, no lateral",32,115746,-2.612,2.651,8.474,8.808
+far_open,shade,"Physical, with lateral",32,115746,-1.167,1.309,1.644,2.678
+none,all,"Physical, no lateral",36,3109545,1.096,1.572,2.071,4.013
+none,all,"Physical, with lateral",36,3109545,1.236,1.588,2.215,3.936
+none,open,"Physical, no lateral",36,2993799,1.176,1.588,2.047,4.013
+none,open,"Physical, with lateral",36,2993799,1.273,1.603,2.378,3.982
+none,shade,"Physical, no lateral",32,115746,-1.537,1.979,4.447,6.329
+none,shade,"Physical, with lateral",32,115746,0.032,1.499,1.976,3.364
