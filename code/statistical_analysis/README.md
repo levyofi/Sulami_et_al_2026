@@ -11,6 +11,14 @@ Tests our hypotheses on the spatial tile width at which surrounding terrain impr
 ## Output (`code/statistical_analysis/results/` & `figures/`)
 Statistical CSV tables, AIC model comparisons (Tables S2–S3), physical-model and matched 2D-vs-CNN GLMM summaries (Table S5), unconditional `DHARMa` residual diagnostics (`dharma_diagnostics_summary.csv`), and publication Figures 5, 6, 7, and S4.
 
+## Quick Reproduce
+
+Run all five R scripts in sequence directly from the repository root (no external data required):
+
+```bash
+./code/statistical_analysis/reproduce.sh
+```
+
 ## Scripts & Execution Order
 All scripts run independently from `code/statistical_analysis/` via `Rscript`:
 

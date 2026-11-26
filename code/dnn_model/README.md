@@ -5,6 +5,20 @@
 - **Pretrained checkpoints (`models/`)**: All 27 trained checkpoints (`best_reanchored_size_{1,5,9,15,21,31,47,63,81}_l1_50_50_seed_{0,1,2}.pth`) are included in `models/`.
 - **Self-anchored evaluation protocol**: Predictions and observations are centered per submap on flat bare open sand (`height < 0.20 m`, `shade == 0`) so within-submap spatial contrast skill is isolated from flight-wide meteorological offsets (`266,250` midday target pixels; `437,449` across all 10 test flights).
 
+## Quick Reproduce
+
+```bash
+# Verify 55,729 constant params & all 27 checkpoints + regenerate Fig. 3 & Fig. S3
+# (automatically runs held-out test-block evaluation if data/cache/verified_testset.pkl exists)
+./code/dnn_model/reproduce.sh
+
+# Explicitly run test-block evaluation and midday ablations (requires data/cache/)
+./code/dnn_model/reproduce.sh --eval --ablation
+
+# Retrain all 27 models from scratch (requires GPU & data/cache/verified_trainset.pkl)
+./code/dnn_model/reproduce.sh --retrain
+```
+
 ## Retrain All 27 Models (9 Tile Widths x 3 Seeds)
 Requires caches built by `code/data_preparation/` (`data/cache/verified_trainset.pkl`, `data/cache/train_val_eligible_indices_stride5.pkl`, and `data/metadata/normalization_stats.json`):
 ```bash

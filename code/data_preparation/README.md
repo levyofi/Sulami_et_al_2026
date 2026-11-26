@@ -2,6 +2,16 @@
 
 Constructs the non-overlapping 50 m geographic block split, verified tensor caches, leak-free training normalization statistics, and stride-5 eligible pixel indices from the GeoTIFF submap rasters and flight meteorological CSVs.
 
+## Quick Reproduce
+
+```bash
+# Dry-run check (verifies whether all 33 flights are present)
+./code/data_preparation/reproduce.sh --dry-run
+
+# Full pipeline from the 33-flight GeoTIFF archive
+./code/data_preparation/reproduce.sh --raw-dir /path/to/all_33_flights
+```
+
 ## Execution Order
 
 1. `generate_landscape_spatial_split.py`: builds a 0.5 m nonthermal landscape mosaic (`height`, `slope`, `northness`, `eastness`, `skyview`, `TGI`), assigns 50 m UTM blocks (`EPSG:32636`) to `train` (55%), `val` (15%), and `test` (30%), and writes `data/metadata/spatial_split_manifest.json`.

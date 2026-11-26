@@ -11,6 +11,7 @@ This repository (`rev_1` branch) accompanies the revised manuscript and provides
 ├── README.md
 ├── LICENSE
 ├── requirements.txt
+├── reproduce_results.sh        # Top-level runner invoking all module reproduce.sh scripts & verify_repo.py
 ├── models/                     # All 27 trained FullResDilatedCNN checkpoints (9 sizes x 3 seeds, 55,729 params each)
 ├── figures/                    # Final manuscript (Figs. 1–7) and supplementary (Figs. S1–S5) figures
 ├── data/
@@ -56,7 +57,29 @@ This repository (`rev_1` branch) accompanies the revised manuscript and provides
 
 ## Full Reproduction Steps
 
-1. **Statistical Analyses & Publication Figures (< 1 min, R packages: `dplyr`, `tidyr`, `lubridate`, `stringr`, `mgcv`, `ggeffects`, `glmmTMB`, `emmeans`, `car`, `ggplot2`, `ggpubr`, `DHARMa`)**:
+### One-Command Master Runner
+
+Reproduce all self-contained statistical tables (Tables S2, S3, S5), DHARMa diagnostics, and publication figures (Figs. 2–7, S1–S4), and verify exact agreement with manuscript numbers:
+
+```bash
+./reproduce_results.sh              # R statistical suite + Python figures + verify_repo.py
+./reproduce_results.sh --with-julia # Also run Julia 1D/2D solver on the 2 bundled sample flights
+```
+
+### Per-Module Reproduce Scripts
+
+Each analysis directory provides its own standalone `reproduce.sh` script (run with `--help` for options):
+
+```bash
+./code/data_preparation/reproduce.sh --raw-dir /path/to/all_33_flights  # 50 m split, caches, normalization, indices
+./code/dnn_model/reproduce.sh                                           # Verify 27 checkpoints + Figs. 3 & S3 (--eval/--ablation/--retrain)
+./code/physical_model/reproduce.sh                                      # Fig. 4 + 1D/2D Julia solver (--all-flights --eval for full 10 flights)
+./code/statistical_analysis/reproduce.sh                                # All 5 R scripts: Tables S2, S3, S5; Figs. 5–7, S4; DHARMa
+```
+
+### Individual Commands
+
+1. **Statistical Analyses & Publication Figures** (R packages: `dplyr`, `tidyr`, `lubridate`, `stringr`, `mgcv`, `ggeffects`, `glmmTMB`, `emmeans`, `car`, `ggplot2`, `ggpubr`, `DHARMa`):
    ```bash
    cd code/statistical_analysis
    Rscript run_paper_statistical_analysis.R

@@ -20,7 +20,20 @@ Full equations and symbol definitions are provided in [`docs/model_description.t
 
 ## Run Commands
 
-Forcing CSVs (10 test-flight `met_data/`, `24hr_weather_files/`, and `relevant_station_data.csv`) are included under `data/physical_model_forcing/`. By default `final_physical_model.jl` reads rasters from `data/submaps_cropped/` (override via `BASE_DATA_DIR=/path/to/all_flights`):
+Forcing CSVs (10 test-flight `met_data/`, `24hr_weather_files/`, and `relevant_station_data.csv`) are included under `data/physical_model_forcing/`. Use `reproduce.sh` to run the full module cleanly:
+
+```bash
+# Regenerate Fig. 4 schematic and run 1D/2D Julia solver on the 2 bundled sample test flights
+./code/physical_model/reproduce.sh
+
+# Regenerate Fig. 4 schematic only (skip Julia solver)
+./code/physical_model/reproduce.sh --skip-julia
+
+# Full 10-flight 1D & 2D run + unified 30% test-block evaluation (requires full flight archive + data/cache/)
+./code/physical_model/reproduce.sh --all-flights --base-data-dir /path/to/all_flights --eval
+```
+
+Or invoke individual scripts directly (`BASE_DATA_DIR` defaults to `data/submaps_cropped/`):
 
 ```bash
 # Test immediately on the two sample test flights included in data/submaps_cropped/

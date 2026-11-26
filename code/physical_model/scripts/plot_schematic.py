@@ -11,9 +11,9 @@ from matplotlib.patches import FancyArrowPatch, Polygon, Rectangle, Ellipse, Cir
 from matplotlib.colors import LinearSegmentedColormap
 plt.rcParams.update({"font.size": 9, "font.family": "DejaVu Sans"})
 _REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(_REPO_ROOT, "figures", "schematic_lateral_vs_no_lateral")
-if OUT.endswith(".png") or OUT.endswith(".pdf"):
-    OUT = os.path.splitext(OUT)[0]
+_ARG_OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(_REPO_ROOT, "figures", "schematic_lateral_vs_no_lateral")
+OUT_EXT = os.path.splitext(_ARG_OUT)[1].lower() if _ARG_OUT.lower().endswith((".png", ".pdf")) else ""
+OUT = os.path.splitext(_ARG_OUT)[0] if OUT_EXT else _ARG_OUT
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 SAND, GRAVEL, SKY, SHADOW, AIR = "#e6d3a3", "#b89b6a", "#eaf2f8", "#7f93ad", "#d9dee3"
 RED, BLUE, WARM, COOL = "#c0392b", "#2c7fb8", "#e8702a", "#7fb3d5"
@@ -204,4 +204,11 @@ def panel_advection(ax):
 scene(axes[0, 0], "(a) Without lateral exchange", False)
 scene(axes[0, 1], "(b) With lateral exchange", True)
 panel_advection(axes[1, 0]); panel_turbulence(axes[1, 1])
-fig.savefig(OUT + ".png", dpi=200, bbox_inches="tight"); fig.savefig(OUT + ".pdf", bbox_inches="tight"); print("saved")
+if OUT_EXT == ".png":
+    fig.savefig(OUT + ".png", dpi=200, bbox_inches="tight")
+elif OUT_EXT == ".pdf":
+    fig.savefig(OUT + ".pdf", bbox_inches="tight")
+else:
+    fig.savefig(OUT + ".png", dpi=200, bbox_inches="tight")
+    fig.savefig(OUT + ".pdf", bbox_inches="tight")
+print("saved")

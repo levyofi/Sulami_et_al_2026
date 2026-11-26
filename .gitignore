@@ -16,3 +16,4 @@ wandb/
 .Rhistory
 .RData
 Rplots.pdf
+figures/*_reproduced.*
