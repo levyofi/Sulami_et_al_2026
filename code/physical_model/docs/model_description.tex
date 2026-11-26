@@ -213,7 +213,7 @@ These two lateral mechanisms are closely coupled: without the turbulent floor (E
 
 \subsubsection*{Effect on the Predictions}
 
-\noindent Lateral exchange reduces the error over shaded ground while leaving open ground almost unchanged. Across the held-out 50~m test blocks of all 10 flights ($36$ open and $32$ shaded submaps, $N = 3{,}109{,}545$ pixels), switching it on reduces the shaded-ground mean absolute error (MAE) from $1.98$ to $1.47\degree$C and the mean error (ME) from $-1.54$ to $-0.21\degree$C (Table~\ref{tab:comparison_summary}). After we remove from each submap the calibration offset estimated over open ground ($>2$~m from shade), shaded MAE falls from $2.65$ to $1.53\degree$C and improves in 31 of the 32 shaded submaps, whereas open-ground MAE changes by only $0.03\degree$C ($0.73$ to $0.76\degree$C).
+\noindent Lateral exchange reduces the error over shaded ground while leaving open ground almost unchanged. Evaluated on the exact same 437,449 stride-sampled bare-ground pixels in the CNN's 30\% terrain-stratified $50\times50$~m test blocks across all 10 held-out test flights ($50$ open and $47$ shaded submaps; $45{,}738$ shaded pixels), adding lateral heat exchange reduces open-ground-centered (main-text Eq.~2) shaded-ground MSE in 41 of 47 submaps ($87.2\%$; mean MSE from $7.78 \pm 5.13$ to $3.96 \pm 3.34~\degree\mathrm{C}^2$; GLMM MSE ratio $= 0.451$, $95\%$ CI: $0.358\text{--}0.568$, $p < 0.001$) and reduces shaded mean error (bias) from $-1.80 \pm 1.52\degree$C to $-0.61 \pm 1.28\degree$C, whereas open-ground MSE changes only slightly ($2.72 \pm 2.65$ to $2.33 \pm 2.21~\degree\mathrm{C}^2$; GLMM MSE ratio $= 0.848$, $p = 0.14$; Table~\ref{tab:comparison_summary}). Without open-ground centering, lateral exchange still reduces shaded-ground MSE by $37.4\%$ (GLMM MSE ratio $= 0.626$, $p < 0.001$) and improves bias from $-1.12 \pm 1.99\degree$C to $+0.13 \pm 1.85\degree$C.
 
 Lateral exchange also reproduces the spatial profile across shadow margins. In composite transects, blurred with the 2.5-pixel point-spread function of the thermal camera, the lateral model matches the observed profile within $0.5\degree$C from $0.25$~m inside the shadow to $0.4$~m outside it. Without lateral exchange, the model is $0.3\text{--}0.6\degree$C too cold inside the shadow and too warm outside it.
 
@@ -246,20 +246,23 @@ Lateral exchange also reproduces the spatial profile across shadow margins. In c
 \begin{table}[h]
 \centering
 \adjustbox{max width=\textwidth}{%
-\begin{tabular}{ |l|l||cc|cc| }
+\begin{tabular}{ |l|l||c|c|c|c| }
  \hline
- \textbf{Protocol} & \textbf{Microhabitat} & \multicolumn{2}{c|}{\textbf{Physical, no lat.}} & \multicolumn{2}{c|}{\textbf{Physical, with lat.}} \\
- & & MAE & Med.~MSE & MAE & Med.~MSE \\
+ \textbf{Evaluation} & \textbf{Microhabitat} & \textbf{1D Baseline} & \textbf{2D Coupled} & \textbf{Paired Med.} & \textbf{GLMM MSE Ratio} \\
+ & & Mean MSE $\pm$ SD & Mean MSE $\pm$ SD & \textbf{MSE Ratio} & \textbf{(95\% CI), $p$} \\
  \hline
- Absolute & Open & 1.59 & 2.05 & 1.64 & 2.55 \\
- Absolute & Shade & 1.98 & 4.45 & \textbf{1.47} & \textbf{2.01} \\
+ Centered on open & Open ($N=50$) & $2.72 \pm 2.65$ & $2.33 \pm 2.21$ & $0.879$ & $0.848$ ($0.679\text{--}1.058$), $0.14$ \\
+ ground (Eq.~2) & Shade ($N=47$) & $7.78 \pm 5.13$ & $\mathbf{3.96 \pm 3.34}$ & $\mathbf{0.388}$ & $\mathbf{0.451}$ ($0.358\text{--}0.568$), $<0.001$ \\
  \hline
- Far-open offset & Open & 0.73 & 0.79 & 0.76 & 0.69 \\
- removed & Shade & 2.65 & 8.47 & \textbf{1.53} & \textbf{2.28} \\
+ Centered on open & Open ($N=30$) & $3.99 \pm 2.74$ & $3.47 \pm 2.19$ & $0.897$ & $0.883$ ($0.663\text{--}1.176$), $0.39$ \\
+ (midday only) & Shade ($N=27$) & $8.93 \pm 5.16$ & $\mathbf{4.88 \pm 3.50}$ & $\mathbf{0.566}$ & $\mathbf{0.515}$ ($0.379\text{--}0.699$), $<0.001$ \\
+ \hline
+ Uncentered & Open ($N=50$) & $5.84 \pm 5.88$ & $5.59 \pm 5.56$ & $0.974$ & $0.980$ ($0.765\text{--}1.255$), $0.87$ \\
+ (raw temperatures) & Shade ($N=47$) & $7.41 \pm 6.31$ & $\mathbf{5.33 \pm 5.38}$ & $\mathbf{0.639}$ & $\mathbf{0.626}$ ($0.480\text{--}0.815$), $<0.001$ \\
  \hline
 \end{tabular}%
 }
-\caption{Test-block evaluation summary across all 10 flights (36 submaps with open test blocks, 32 submaps with shaded test blocks; $N = 3{,}109{,}545$ pixels). Performance is shown for absolute predictions and after subtracting the far-open calibration offset ($> 2$~m from shade). All errors in \degree C (MSE in \degree C$^2$).}
+\caption{Unified test-block evaluation across all 10 held-out test flights ($50$ open and $47$ shaded submaps; $437{,}449$ stride-sampled bare-ground pixels, of which $45{,}738$ were shaded; identical to the CNN test set). All MSE values are in $\degree\mathrm{C}^2$.}
 \label{tab:comparison_summary}
 \end{table}
 

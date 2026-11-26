@@ -1,3 +1,5 @@
 "Analysis","Model","Package","Simulation_Type","N","KS_p","Dispersion_ratio","Dispersion_p","Outlier_p"
-"4. Physical Model Lateral Heat Exchange","Physical GLMM (offset = none)","glmmTMB","unconditional (default re.form = NULL)",136,0.4993,0.675,0.876,1
-"4. Physical Model Lateral Heat Exchange","Physical GLMM (offset = far_open)","glmmTMB","unconditional (default re.form = NULL)",136,0.4602,0.4,0.344,0.4196
+"4. Physical Model Lateral Heat Exchange","Physical GLMM (eq2_open)","glmmTMB","unconditional (default re.form = NULL)",194,0.1057,0.359,0.276,0.5398
+"4. Physical Model Lateral Heat Exchange","Physical GLMM (none)","glmmTMB","unconditional (default re.form = NULL)",194,0.6101,0.641,0.736,1
+"4. Physical Model Lateral Heat Exchange","Physical GLMM (eq2_open_midday)","glmmTMB","unconditional (default re.form = NULL)",114,0.3376,0.783,0.776,0.3662
+"4. Physical Model Lateral Heat Exchange","Physical GLMM (matched_2d_vs_cnn)","glmmTMB","unconditional (default re.form = NULL)",54,0.819,1.269,0.412,1

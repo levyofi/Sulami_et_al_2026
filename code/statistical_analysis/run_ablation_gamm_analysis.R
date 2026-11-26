@@ -349,7 +349,7 @@ cat(sprintf("\nSaved 5-panel combined comparison plot to: %s\n", comb_plot_file)
 file.copy(comb_plot_file, file.path(rev_fig_dir, "Figure 6.png"), overwrite = TRUE)
 
 # ------------------------------------------------------------------------------
-# 2b. Combined 3-Panel Architecture Ablation Plot (Supplementary Fig. S2)
+# 2b. Combined 3-Panel Architecture Ablation Plot (Supplementary Fig. S4)
 # ------------------------------------------------------------------------------
 df_arch_grid <- do.call(rbind, preds_grid_list[arch_layers])
 df_arch_grid$comparison <- factor(df_arch_grid$comparison, levels = arch_layers)

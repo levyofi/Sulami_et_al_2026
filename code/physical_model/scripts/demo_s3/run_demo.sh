@@ -1,5 +1,5 @@
 #!/bin/bash
-# Generates stage dumps and Supplementary Fig. S3 matrix plots.
+# Generates stage dumps and Supplementary Fig. S5 matrix plots.
 # Requires flights Zeelim_23.9.19_1610 and Zeelim_23.9.19_1410 under BASE_DATA_DIR (data/submaps_cropped by default).
 set -e
 cd "$(dirname "$0")"

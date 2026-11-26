@@ -1,0 +1,2 @@
+"n_submaps","n_shaded_px","mean_MSE_1d","sd_MSE_1d","mean_MSE_2d","sd_MSE_2d","mean_MSE_cnn","sd_MSE_cnn","cnn_lower_n","median_ratio","glmm_ratio","glmm_SE","lower_95CI","upper_95CI","z_ratio","p_value","wilcoxon_p"
+27,8273,8.928,5.157,4.877,3.496,2.654,1.683,23,0.538,0.558,0.068,0.439,0.71,-4.75,2.02e-06,0.000206

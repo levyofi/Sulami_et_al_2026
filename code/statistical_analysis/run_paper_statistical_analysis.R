@@ -225,7 +225,7 @@ final_fig4 <- ggplot(df_p_smooth, aes(x = tile_width_m, y = predicted, color = m
   geom_point(
     data = all_errors_hours,
     aes(x = tile_width_m, y = MSE, color = microhabitat),
-    position = position_jitter(width = 0.15, height = 0),
+    position = position_jitter(width = 0.15, height = 0, seed = 42),
     size = 1.8, alpha = 0.40
   ) +
   geom_ribbon(

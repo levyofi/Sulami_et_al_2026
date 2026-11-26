@@ -12,11 +12,11 @@ Full equations and symbol definitions are provided in [`docs/model_description.t
 | Path | Description |
 |---|---|
 | `final_physical_model.jl` | Core solver. `LATERAL=off` runs the 1D column model; `LATERAL=on` enables coupled 2D lateral heat exchange. |
-| `scripts/evaluate_errors.py` | Scores predicted `.tif` rasters against held-out 50 m test blocks (`none` and `far_open` > 2 m offset-removed). |
+| `scripts/evaluate_errors.py` | Scores predicted `.tif` rasters against the exact 437,449 stride-sampled bare-ground pixels in the CNN's 30% 50 m test blocks (`eq2_open` open-ground-centered per main-text Eq. 2, and `none` raw uncentered), and builds `matched_2d_vs_cnn_27submaps.csv`. |
 | `scripts/plot_comparison.py` | Generates paired comparison boxplots and PSF-blurred shade-edge transects. |
 | `scripts/plot_schematic.py` | Generates Figure 4 (`schematic_lateral_vs_no_lateral.png`). |
 | `scripts/plot_lateral_detail_graphs.py`, `scripts/plot_code_flowchart.py`, `scripts/plot_flowchart_simple.py`, `scripts/plot_flowchart_plain.py` | Supporting physical-model diagrams and quantitative response profiles. |
-| `scripts/demo_s3/` | Stage-dump solver and plotting script for Supplementary Figure S3 (`plot_lateral_demo.py`). |
+| `scripts/demo_s3/` | Stage-dump solver and plotting script for Supplementary Figure S5 (`plot_lateral_demo.py`). |
 
 ## Run Commands
 

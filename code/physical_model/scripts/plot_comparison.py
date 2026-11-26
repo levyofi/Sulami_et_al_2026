@@ -19,7 +19,7 @@ rng = np.random.default_rng(0)
 
 # 1. two-way boxplots
 fig, axes = plt.subplots(2, 2, figsize=(10, 10))
-for r, off in enumerate(["none", "far_open"]):
+for r, off in enumerate(["none", "eq2_open"]):
     for c, hab in enumerate(["open", "shade"]):
         ax = axes[r, c]; d = df[(df.offset == off) & (df.microhabitat == hab)]
         data = [d[d.model == m].MAE.values for m in order]
@@ -28,7 +28,7 @@ for r, off in enumerate(["none", "far_open"]):
         for i, (m, v) in enumerate(zip(order, data), 1):
             ax.scatter(i + rng.uniform(-0.15, 0.15, len(v)), v, s=20, color=colors[m], alpha=0.65, edgecolors="white", lw=0.4, zorder=3)
         ax.set_xticks([1, 2]); ax.set_xticklabels([labels[m] for m in order], fontsize=9)
-        ax.set_title(f"{'Open ground' if hab == 'open' else 'Shaded ground'} - {'absolute errors' if off == 'none' else 'per-submap far-open offset removed'}", fontsize=10)
+        ax.set_title(f"{'Open ground' if hab == 'open' else 'Shaded ground'} - {'absolute errors' if off == 'none' else 'open-ground centered (Eq. 2)'}", fontsize=10)
         ax.set_ylabel("Per-submap MAE (°C)"); ax.grid(axis="y", ls=":", alpha=0.5); ax.spines[["top", "right"]].set_visible(False)
         if off == "none" and hab == "open": ax.set_yscale("log")
         ax.text(0.02, 0.97, f"n = {len(data[0])} submaps", transform=ax.transAxes, va="top", fontsize=8, color="0.4")
@@ -36,7 +36,7 @@ fig.suptitle("Physical model without / with lateral heat exchange (10 flights, t
 fig.tight_layout(); fig.savefig(os.path.join(FIG, "mae_boxplot_two_way.png"), dpi=150, bbox_inches="tight"); print("saved mae_boxplot_two_way.png")
 
 # 2. paired with / without, offset-corrected
-d = df[df.offset == "far_open"]
+d = df[df.offset == "eq2_open"]
 on = d[d.model == "Physical, with lateral"].set_index(["flight", "submap", "microhabitat"])
 off_ = d[d.model == "Physical, no lateral"].set_index(["flight", "submap", "microhabitat"])
 j = on[["MAE"]].join(off_[["MAE"]], rsuffix="_off").dropna().reset_index()
@@ -51,7 +51,7 @@ for ax, hab in zip(axes, ["open", "shade"]):
     ax.scatter(1 + jx, a, s=26, color="#7b3fb3", edgecolors="white", lw=0.5, zorder=4)
     ax.scatter(2 + jx, b, s=26, color="#e45756", edgecolors="white", lw=0.5, zorder=4)
     ax.set_xticks([1, 2]); ax.set_xticklabels(["With lateral exchange", "Without lateral exchange"])
-    ax.set_ylabel("Per-submap MAE after far-open offset removal (°C)")
+    ax.set_ylabel("Per-submap MAE after open-ground centering (°C)")
     ax.set_title(f"{'Open ground' if hab == 'open' else 'Shaded ground'}  (n={n}; lateral lowers MAE in {(a < b).sum()}/{n})")
     ax.grid(axis="y", ls=":", alpha=0.5); ax.spines[["top", "right"]].set_visible(False)
 fig.suptitle("Lateral heat exchange on vs off, paired per submap (green = lateral helps, red = lateral hurts)", fontsize=10, y=1.02)

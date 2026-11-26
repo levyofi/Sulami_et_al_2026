@@ -1,5 +1,7 @@
 "offset","microhabitat","MSE_ratio","lower","upper","p"
-"none","open",1.006,0.688,1.47,0.977
-"none","shade",0.451,0.297,0.683,0.000171
-"far_open","open",0.801,0.614,1.044,0.101
-"far_open","shade",0.298,0.225,0.396,7.45e-17
+"eq2_open","open",0.848,0.679,1.058,0.144
+"eq2_open","shade",0.451,0.358,0.568,1.45e-11
+"none","open",0.98,0.765,1.255,0.872
+"none","shade",0.626,0.48,0.815,0.000514
+"eq2_open_midday","open",0.883,0.663,1.176,0.395
+"eq2_open_midday","shade",0.515,0.379,0.699,2.11e-05

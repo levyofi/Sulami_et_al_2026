@@ -5,12 +5,15 @@ Encoding shared by all panels: grey swirls = turbulent mixing (size = strength);
 between ground and air (down = into the ground, up = out of it, thicker = more); grey band = air the ground
 exchanges heat with (the weather-station air), orange/blue = that air still warm/cool from the ground it just
 crossed; ground tints = the outcome. Quantitative graphs of the same two terms: plot_lateral_detail_graphs.py."""
-import os, numpy as np, matplotlib
+import os, sys, numpy as np, matplotlib
 matplotlib.use("Agg"); import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch, Polygon, Rectangle, Ellipse, Circle
 from matplotlib.colors import LinearSegmentedColormap
 plt.rcParams.update({"font.size": 9, "font.family": "DejaVu Sans"})
-OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "figures", "schematic_lateral_vs_no_lateral")
+_REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(_REPO_ROOT, "figures", "schematic_lateral_vs_no_lateral")
+if OUT.endswith(".png") or OUT.endswith(".pdf"):
+    OUT = os.path.splitext(OUT)[0]
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 SAND, GRAVEL, SKY, SHADOW, AIR = "#e6d3a3", "#b89b6a", "#eaf2f8", "#7f93ad", "#d9dee3"
 RED, BLUE, WARM, COOL = "#c0392b", "#2c7fb8", "#e8702a", "#7fb3d5"

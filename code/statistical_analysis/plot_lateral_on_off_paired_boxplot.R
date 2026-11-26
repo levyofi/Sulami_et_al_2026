@@ -5,7 +5,7 @@
 # lateral exchange lowered the MSE and red where it raised it. The improved/total
 # counts are printed for the figure caption, not drawn.
 # Input : data/errors_per_submap.csv
-# Env   : INPUT_CSV, WITH_MODEL, WITHOUT_MODEL, OFFSET (default far_open),
+# Env   : INPUT_CSV, WITH_MODEL, WITHOUT_MODEL, OFFSET (default eq2_open),
 #         METRIC (default MSE), OUT_TAG
 # ==============================================================================
 
@@ -37,7 +37,7 @@ input_csv <- if (nzchar(env_csv)) env_csv else default_csv
 model_names  <- c(without = Sys.getenv("WITHOUT_MODEL", "Physical, no lateral"),
                   with    = Sys.getenv("WITH_MODEL",    "Physical, with lateral"))
 model_labels <- c(without = "Without lateral\nexchange", with = "With lateral\nexchange")
-offset_use <- Sys.getenv("OFFSET", "far_open")
+offset_use <- Sys.getenv("OFFSET", "eq2_open")
 metric     <- Sys.getenv("METRIC", "MSE")
 out_tag    <- Sys.getenv("OUT_TAG", "")
 
